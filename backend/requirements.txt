@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pandas
+numpy
+pyreadstat
+scikit-learn
+xgboost
+joblib
+python-multipart
+google-generativeai
+PyMuPDF
+rapidfuzz
+presidio-analyzer
+presidio-anonymizer
+spacy

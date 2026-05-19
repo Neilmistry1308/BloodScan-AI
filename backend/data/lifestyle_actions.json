@@ -1,0 +1,409 @@
+﻿{
+  "Hemoglobin": {
+    "Low": {
+      "tags": ["iron_rich_foods", "vitamin_c_pairing", "b12_supplementation", "avoid_coffee_with_meals"],
+      "eat_more": ["Iron-rich foods: red meat, lentils, spinach, fortified cereals", "Vitamin C to enhance absorption: oranges, tomatoes", "Folate: dark leafy greens, beans", "Vitamin B12: eggs, dairy, fish"],
+      "avoid": ["Coffee and tea with meals", "Calcium-rich foods with iron meals", "Alcohol"],
+      "lifestyle": [
+        {"action": "Cook in cast iron cookware to boost iron intake", "category": "kitchen_hack", "impact": "moderate"},
+        {"action": "Pair iron foods with vitamin C sources at every meal", "category": "meal_planning", "impact": "high"},
+        {"action": "Get a follow-up CBC in 30 days to track improvement", "category": "medical", "impact": "high"}
+      ],
+      "urgency": "action_needed", "recheck_days": 30
+    },
+    "Borderline_Low": {
+      "tags": ["iron_rich_foods", "vitamin_c_pairing"],
+      "eat_more": ["Spinach with lemon", "Lentils and beans", "Lean red meat", "B12 sources: eggs, fish"],
+      "avoid": ["Coffee and tea during meals", "Alcohol"],
+      "lifestyle": [
+        {"action": "Add an iron-rich food to every main meal", "category": "meal_planning", "impact": "high"},
+        {"action": "Recheck hemoglobin in 60 days", "category": "medical", "impact": "moderate"}
+      ],
+      "urgency": "monitor", "recheck_days": 60
+    },
+    "High": {
+      "tags": ["hydration", "avoid_iron_supplements", "smoking_cessation"],
+      "eat_more": ["Water and fluids", "Antioxidant-rich berries", "Garlic"],
+      "avoid": ["Iron supplements", "Red meat in excess", "Smoking", "Dehydrating beverages"],
+      "lifestyle": [
+        {"action": "Drink at least 3L of water daily", "category": "hydration", "impact": "high"},
+        {"action": "If you smoke, begin a cessation plan", "category": "lifestyle", "impact": "critical"}
+      ],
+      "urgency": "watch", "recheck_days": 30
+    }
+  },
+  "WBC_Count": {
+    "Low": {
+      "tags": ["immune_support", "vitamin_c", "zinc_supplementation", "probiotic_foods"],
+      "eat_more": ["Citrus fruits", "Garlic and ginger", "Yogurt and kefir", "Zinc: pumpkin seeds, chickpeas"],
+      "avoid": ["Alcohol", "Raw/undercooked meat", "Processed junk food", "Excess sugar"],
+      "lifestyle": [
+        {"action": "Prioritize 7-8 hours of quality sleep", "category": "sleep", "impact": "high"},
+        {"action": "Wash hands frequently to prevent infections", "category": "hygiene", "impact": "high"},
+        {"action": "Follow up with your doctor if WBC stays low", "category": "medical", "impact": "critical"}
+      ],
+      "urgency": "action_needed", "recheck_days": 14
+    },
+    "High": {
+      "tags": ["anti_inflammatory_diet", "stress_management", "smoking_cessation"],
+      "eat_more": ["Turmeric and ginger", "Omega-3 fish: salmon, mackerel", "Leafy greens", "Green tea"],
+      "avoid": ["Processed and fried foods", "Smoking", "Alcohol", "High-sugar beverages"],
+      "lifestyle": [
+        {"action": "Practice stress reduction: meditation or deep breathing 10 min daily", "category": "stress", "impact": "high"},
+        {"action": "If smoker, begin cessation â€” smoking directly raises WBC", "category": "lifestyle", "impact": "critical"}
+      ],
+      "urgency": "watch", "recheck_days": 14
+    }
+  },
+  "Platelet_Count": {
+    "Low": {
+      "tags": ["papaya", "vitamin_k_foods", "folate_foods", "avoid_alcohol"],
+      "eat_more": ["Papaya and papaya leaf juice", "Pomegranate", "Vitamin K: kale, spinach, broccoli", "Folate: lentils, beans"],
+      "avoid": ["Alcohol", "Aspirin/NSAIDs unless prescribed", "Ginkgo and fish oil supplements"],
+      "lifestyle": [
+        {"action": "Avoid contact sports and activities with bleeding risk", "category": "safety", "impact": "high"},
+        {"action": "Monitor for unusual bruising or prolonged bleeding", "category": "monitoring", "impact": "critical"}
+      ],
+      "urgency": "action_needed", "recheck_days": 14
+    },
+    "High": {
+      "tags": ["omega3_foods", "garlic", "hydration", "blood_thinner_foods"],
+      "eat_more": ["Omega-3: salmon, flaxseed, walnuts", "Garlic and turmeric", "Dark chocolate in moderation"],
+      "avoid": ["Iron supplements if not deficient", "Smoking", "Prolonged sitting"],
+      "lifestyle": [
+        {"action": "Stay well hydrated â€” at least 2.5L water daily", "category": "hydration", "impact": "high"},
+        {"action": "Take regular movement breaks if sedentary", "category": "exercise", "impact": "moderate"}
+      ],
+      "urgency": "watch", "recheck_days": 30
+    }
+  },
+  "Glucose": {
+    "Borderline_High": {
+      "tags": ["post_meal_walks", "fiber_increase", "sugar_reduction", "sleep_optimization"],
+      "eat_more": ["High-fiber foods: oats, beans, vegetables", "Cinnamon (may improve insulin sensitivity)", "Apple cider vinegar before meals"],
+      "avoid": ["Refined sugars and white bread", "Sugary beverages", "Large carb-heavy meals"],
+      "lifestyle": [
+        {"action": "Take a 15-minute walk after every meal", "category": "exercise", "impact": "high"},
+        {"action": "Eat vegetables before carbohydrates at each meal", "category": "meal_planning", "impact": "high"},
+        {"action": "Aim for 7-8 hours of sleep â€” poor sleep worsens glucose", "category": "sleep", "impact": "moderate"},
+        {"action": "Recheck fasting glucose in 2 weeks", "category": "medical", "impact": "high"}
+      ],
+      "urgency": "watch", "recheck_days": 14
+    },
+    "High": {
+      "tags": ["post_meal_walks", "fiber_increase", "sugar_elimination", "medical_consult"],
+      "eat_more": ["Non-starchy vegetables", "Legumes and lentils", "Nuts and seeds", "Whole grains only"],
+      "avoid": ["All refined sugars", "White rice, white bread, pasta", "Fruit juice", "Processed snacks"],
+      "lifestyle": [
+        {"action": "Walk 30 minutes daily â€” even split across post-meal walks", "category": "exercise", "impact": "critical"},
+        {"action": "Request HbA1c test to assess 3-month glucose average", "category": "medical", "impact": "critical"},
+        {"action": "Consider consulting an endocrinologist", "category": "medical", "impact": "high"}
+      ],
+      "urgency": "action_needed", "recheck_days": 7
+    },
+    "Low": {
+      "tags": ["regular_meals", "complex_carbs", "protein_pairing"],
+      "eat_more": ["Complex carbohydrates: whole grains, sweet potato", "Protein with every meal", "Regular snacks between meals"],
+      "avoid": ["Skipping meals", "Excessive fasting", "Alcohol on empty stomach"],
+      "lifestyle": [
+        {"action": "Eat every 3-4 hours to maintain stable glucose", "category": "meal_planning", "impact": "high"},
+        {"action": "Keep a quick sugar source available for emergencies", "category": "safety", "impact": "critical"}
+      ],
+      "urgency": "watch", "recheck_days": 14
+    }
+  },
+  "HbA1c": {
+    "High": {
+      "tags": ["sugar_elimination", "exercise_daily", "medical_consult", "fiber_increase"],
+      "eat_more": ["Non-starchy vegetables", "Lean proteins", "Legumes", "Berries in moderation"],
+      "avoid": ["All refined sugars", "Processed foods", "Sugary drinks", "White carbs"],
+      "lifestyle": [
+        {"action": "Engage in 150 min/week moderate exercise", "category": "exercise", "impact": "critical"},
+        {"action": "Consult endocrinologist for diabetes management", "category": "medical", "impact": "critical"},
+        {"action": "Monitor blood glucose at home regularly", "category": "monitoring", "impact": "high"}
+      ],
+      "urgency": "urgent", "recheck_days": 90
+    },
+    "Borderline_High": {
+      "tags": ["fiber_increase", "post_meal_walks", "weight_management"],
+      "eat_more": ["High-fiber foods", "Whole grains", "Vegetables with every meal"],
+      "avoid": ["Added sugars", "Processed carbohydrates"],
+      "lifestyle": [
+        {"action": "Walk 15 minutes after each meal", "category": "exercise", "impact": "high"},
+        {"action": "If overweight, aim for 5-7% body weight reduction", "category": "weight", "impact": "critical"}
+      ],
+      "urgency": "watch", "recheck_days": 90
+    }
+  },
+  "TSH": {
+    "High": {
+      "tags": ["iodine_rich_foods", "selenium_supplementation", "thyroid_consult", "stress_management"],
+      "eat_more": ["Iodized salt and seaweed", "Selenium: Brazil nuts, sunflower seeds", "Zinc: pumpkin seeds"],
+      "avoid": ["Raw cruciferous vegetables in excess", "Soy in large amounts", "Highly processed foods"],
+      "lifestyle": [
+        {"action": "Consult endocrinologist for thyroid antibody testing", "category": "medical", "impact": "critical"},
+        {"action": "Practice stress management â€” stress worsens thyroid function", "category": "stress", "impact": "moderate"},
+        {"action": "Ensure adequate sleep â€” thyroid hormones are regulated during sleep", "category": "sleep", "impact": "moderate"}
+      ],
+      "urgency": "action_needed", "recheck_days": 30
+    },
+    "Low": {
+      "tags": ["thyroid_consult", "avoid_excess_iodine", "heart_monitoring"],
+      "eat_more": ["Cruciferous vegetables: broccoli, cauliflower (may help slow overactive thyroid)", "Calcium and vitamin D foods"],
+      "avoid": ["Excess iodine supplements", "Caffeine in large amounts", "Excess stimulants"],
+      "lifestyle": [
+        {"action": "Consult endocrinologist â€” low TSH may indicate hyperthyroidism", "category": "medical", "impact": "critical"},
+        {"action": "Monitor resting heart rate â€” hyperthyroidism can elevate it", "category": "monitoring", "impact": "high"}
+      ],
+      "urgency": "action_needed", "recheck_days": 14
+    }
+  },
+  "Free_T3": {
+    "High": {
+      "tags": ["thyroid_consult", "stress_management", "heart_monitoring"],
+      "eat_more": ["Anti-inflammatory foods", "Calcium-rich foods"],
+      "avoid": ["Excess caffeine", "Stimulants"],
+      "lifestyle": [
+        {"action": "Consult endocrinologist for full thyroid workup", "category": "medical", "impact": "critical"}
+      ],
+      "urgency": "action_needed", "recheck_days": 14
+    },
+    "Low": {
+      "tags": ["thyroid_consult", "selenium_supplementation", "zinc_foods"],
+      "eat_more": ["Selenium-rich foods: Brazil nuts", "Zinc: pumpkin seeds, oysters"],
+      "avoid": ["Highly processed foods", "Excess soy"],
+      "lifestyle": [
+        {"action": "Discuss with doctor â€” may need thyroid hormone support", "category": "medical", "impact": "critical"}
+      ],
+      "urgency": "action_needed", "recheck_days": 30
+    }
+  },
+  "Free_T4": {
+    "High": {
+      "tags": ["thyroid_consult", "heart_monitoring"],
+      "eat_more": ["Cruciferous vegetables", "Calcium foods"],
+      "avoid": ["Excess iodine", "Stimulants"],
+      "lifestyle": [
+        {"action": "Consult endocrinologist", "category": "medical", "impact": "critical"}
+      ],
+      "urgency": "action_needed", "recheck_days": 14
+    },
+    "Low": {
+      "tags": ["thyroid_consult", "iodine_foods"],
+      "eat_more": ["Iodized salt", "Seafood", "Selenium foods"],
+      "avoid": ["Raw cruciferous in excess"],
+      "lifestyle": [
+        {"action": "Discuss thyroid hormone replacement with doctor", "category": "medical", "impact": "critical"}
+      ],
+      "urgency": "action_needed", "recheck_days": 30
+    }
+  },
+  "Creatinine": {
+    "High": {
+      "tags": ["hydration", "reduce_protein_excess", "kidney_consult", "avoid_nsaids"],
+      "eat_more": ["Water â€” stay well hydrated", "Plant-based proteins", "Low-sodium foods"],
+      "avoid": ["Excess red meat", "NSAIDs", "Excess salt", "Creatine supplements"],
+      "lifestyle": [
+        {"action": "Drink at least 3L water daily to support kidney function", "category": "hydration", "impact": "critical"},
+        {"action": "Consult nephrologist if creatinine remains elevated", "category": "medical", "impact": "critical"},
+        {"action": "Avoid over-the-counter painkillers (NSAIDs)", "category": "safety", "impact": "high"}
+      ],
+      "urgency": "action_needed", "recheck_days": 14
+    },
+    "Low": {
+      "tags": ["protein_intake", "muscle_health"],
+      "eat_more": ["Adequate protein: lean meat, eggs, dairy", "Strength-building nutrients"],
+      "avoid": [],
+      "lifestyle": [
+        {"action": "Consider strength training to support muscle mass", "category": "exercise", "impact": "moderate"}
+      ],
+      "urgency": "monitor", "recheck_days": 90
+    }
+  },
+  "BUN": {
+    "High": {
+      "tags": ["hydration", "reduce_protein_excess", "kidney_monitoring"],
+      "eat_more": ["Water", "Fruits and vegetables", "Plant-based proteins"],
+      "avoid": ["Excessive protein intake", "Dehydrating beverages"],
+      "lifestyle": [
+        {"action": "Increase water intake significantly", "category": "hydration", "impact": "high"},
+        {"action": "Request kidney function panel if persistently high", "category": "medical", "impact": "high"}
+      ],
+      "urgency": "watch", "recheck_days": 30
+    }
+  },
+  "Calcium": {
+    "High": {
+      "tags": ["parathyroid_check", "reduce_supplements", "hydration"],
+      "eat_more": ["Water", "Low-calcium foods temporarily"],
+      "avoid": ["Calcium supplements", "Excess vitamin D", "Antacids with calcium"],
+      "lifestyle": [
+        {"action": "Check parathyroid hormone levels", "category": "medical", "impact": "critical"},
+        {"action": "Stay well hydrated", "category": "hydration", "impact": "high"}
+      ],
+      "urgency": "action_needed", "recheck_days": 14
+    },
+    "Low": {
+      "tags": ["calcium_foods", "vitamin_d", "supplementation"],
+      "eat_more": ["Dairy: milk, yogurt, cheese", "Fortified plant milks", "Leafy greens: kale, broccoli", "Sardines with bones"],
+      "avoid": ["Excess caffeine", "Excess sodium", "Carbonated beverages"],
+      "lifestyle": [
+        {"action": "Take calcium + vitamin D supplement as directed by doctor", "category": "supplementation", "impact": "high"},
+        {"action": "Weight-bearing exercise to support bone health", "category": "exercise", "impact": "high"}
+      ],
+      "urgency": "action_needed", "recheck_days": 30
+    }
+  },
+  "AST": {
+    "High": {
+      "tags": ["liver_support", "avoid_alcohol", "reduce_processed_foods", "liver_consult"],
+      "eat_more": ["Leafy greens", "Garlic", "Green tea", "Turmeric"],
+      "avoid": ["Alcohol", "Processed foods", "Excess medications", "Fried foods"],
+      "lifestyle": [
+        {"action": "Eliminate alcohol completely for at least 30 days", "category": "lifestyle", "impact": "critical"},
+        {"action": "Follow up with liver function panel", "category": "medical", "impact": "high"}
+      ],
+      "urgency": "action_needed", "recheck_days": 30
+    }
+  },
+  "ALT": {
+    "High": {
+      "tags": ["liver_support", "avoid_alcohol", "weight_management", "liver_consult"],
+      "eat_more": ["Cruciferous vegetables", "Garlic", "Green tea", "Artichoke"],
+      "avoid": ["Alcohol", "Fried and processed foods", "Excess sugar", "Acetaminophen"],
+      "lifestyle": [
+        {"action": "Eliminate alcohol for at least 30 days", "category": "lifestyle", "impact": "critical"},
+        {"action": "If overweight, gradual weight loss helps reduce fatty liver", "category": "weight", "impact": "high"},
+        {"action": "Get ultrasound to check for fatty liver disease", "category": "medical", "impact": "high"}
+      ],
+      "urgency": "action_needed", "recheck_days": 30
+    }
+  },
+  "Sodium": {
+    "High": {
+      "tags": ["reduce_salt", "hydration", "blood_pressure_monitoring"],
+      "eat_more": ["Potassium-rich foods: bananas, potatoes", "Fresh fruits and vegetables", "Water"],
+      "avoid": ["Processed foods", "Canned soups", "Salty snacks", "Soy sauce"],
+      "lifestyle": [
+        {"action": "Reduce sodium intake to under 2300mg daily", "category": "meal_planning", "impact": "critical"},
+        {"action": "Monitor blood pressure regularly", "category": "monitoring", "impact": "high"}
+      ],
+      "urgency": "action_needed", "recheck_days": 14
+    },
+    "Low": {
+      "tags": ["electrolyte_balance", "avoid_overhydration", "medical_consult"],
+      "eat_more": ["Moderate salt intake", "Electrolyte drinks", "Broths and soups"],
+      "avoid": ["Excessive water intake", "Diuretics unless prescribed"],
+      "lifestyle": [
+        {"action": "Consult doctor â€” low sodium can indicate serious conditions", "category": "medical", "impact": "critical"}
+      ],
+      "urgency": "action_needed", "recheck_days": 7
+    }
+  },
+  "Potassium": {
+    "High": {
+      "tags": ["reduce_potassium_foods", "kidney_check", "medical_consult"],
+      "eat_more": ["Low-potassium fruits: apples, berries", "Rice", "Pasta"],
+      "avoid": ["Bananas", "Oranges", "Potatoes", "Tomatoes", "Salt substitutes"],
+      "lifestyle": [
+        {"action": "Seek medical evaluation â€” high potassium affects heart rhythm", "category": "medical", "impact": "critical"}
+      ],
+      "urgency": "urgent", "recheck_days": 7
+    },
+    "Low": {
+      "tags": ["potassium_rich_foods", "electrolyte_balance"],
+      "eat_more": ["Bananas", "Potatoes", "Spinach", "Avocado", "Coconut water"],
+      "avoid": ["Excess caffeine", "Excess sodium"],
+      "lifestyle": [
+        {"action": "Include potassium-rich food at every meal", "category": "meal_planning", "impact": "high"}
+      ],
+      "urgency": "action_needed", "recheck_days": 14
+    }
+  },
+  "Uric_Acid": {
+    "High": {
+      "tags": ["reduce_purines", "hydration", "cherry_juice", "avoid_alcohol"],
+      "eat_more": ["Cherries and cherry juice", "Low-fat dairy", "Water â€” at least 3L daily", "Vegetables"],
+      "avoid": ["Red meat and organ meats", "Shellfish", "Beer and liquor", "Sugary drinks with fructose"],
+      "lifestyle": [
+        {"action": "Drink at least 3L water daily to help flush uric acid", "category": "hydration", "impact": "critical"},
+        {"action": "Eliminate alcohol â€” especially beer", "category": "lifestyle", "impact": "high"},
+        {"action": "If gout symptoms present, consult rheumatologist", "category": "medical", "impact": "high"}
+      ],
+      "urgency": "action_needed", "recheck_days": 30
+    }
+  },
+  "Mean_Cell_Volume": {
+    "Low": {
+      "tags": ["iron_rich_foods", "vitamin_c_pairing", "thalassemia_screening"],
+      "eat_more": ["Iron-rich foods: liver, spinach, fortified cereals", "Vitamin C to enhance iron absorption", "Meat and poultry"],
+      "avoid": ["Coffee and tea during meals", "Calcium supplements with iron meals"],
+      "lifestyle": [
+        {"action": "Get iron studies done (ferritin, TIBC) to confirm iron deficiency", "category": "medical", "impact": "high"}
+      ],
+      "urgency": "watch", "recheck_days": 30
+    },
+    "High": {
+      "tags": ["b12_supplementation", "folate_foods", "avoid_alcohol"],
+      "eat_more": ["Vitamin B12: meat, fish, eggs, dairy", "Folate: leafy greens, beans, lentils"],
+      "avoid": ["Alcohol â€” major cause of high MCV", "Smoking"],
+      "lifestyle": [
+        {"action": "Get B12 and folate levels tested", "category": "medical", "impact": "high"},
+        {"action": "Reduce or eliminate alcohol intake", "category": "lifestyle", "impact": "critical"}
+      ],
+      "urgency": "watch", "recheck_days": 30
+    }
+  },
+  "RBC_Distribution_Width": {
+    "High": {
+      "tags": ["iron_b12_folate", "nutritional_assessment"],
+      "eat_more": ["Iron: red meat, legumes", "Vitamin B12: fish, eggs", "Folate: dark leafy greens"],
+      "avoid": ["Alcohol", "Ultra-processed foods"],
+      "lifestyle": [
+        {"action": "Get comprehensive nutritional panel: iron, B12, folate", "category": "medical", "impact": "high"}
+      ],
+      "urgency": "watch", "recheck_days": 30
+    }
+  },
+  "RBC_Count": {
+    "Low": {
+      "tags": ["iron_rich_foods", "b12_supplementation", "folate_foods"],
+      "eat_more": ["Iron-rich foods: liver, lean meat, spinach", "B12: eggs, fish", "Folate: leafy greens, lentils"],
+      "avoid": ["Alcohol", "Coffee/tea with meals"],
+      "lifestyle": [
+        {"action": "Get iron panel and B12 levels checked", "category": "medical", "impact": "high"}
+      ],
+      "urgency": "watch", "recheck_days": 30
+    },
+    "High": {
+      "tags": ["hydration", "smoking_cessation"],
+      "eat_more": ["Plenty of water", "Antioxidant-rich vegetables"],
+      "avoid": ["Iron-fortified foods", "Smoking", "Alcohol"],
+      "lifestyle": [
+        {"action": "Stay well hydrated â€” dehydration is the most common cause", "category": "hydration", "impact": "high"}
+      ],
+      "urgency": "watch", "recheck_days": 30
+    }
+  },
+  "Hematocrit": {
+    "Low": {
+      "tags": ["iron_rich_foods", "b12_supplementation"],
+      "eat_more": ["Iron-rich foods", "B12 and folate sources", "Beets, pomegranate"],
+      "avoid": ["Alcohol", "Coffee/tea with iron meals"],
+      "lifestyle": [
+        {"action": "Monitor for anemia symptoms: fatigue, pallor, dizziness", "category": "monitoring", "impact": "high"}
+      ],
+      "urgency": "watch", "recheck_days": 30
+    },
+    "High": {
+      "tags": ["hydration", "smoking_cessation"],
+      "eat_more": ["Water and hydrating fluids", "Garlic", "Omega-3 foods"],
+      "avoid": ["Dehydrating drinks", "Smoking", "Iron supplements"],
+      "lifestyle": [
+        {"action": "Drink at least 3L of water daily", "category": "hydration", "impact": "critical"}
+      ],
+      "urgency": "watch", "recheck_days": 30
+    }
+  }
+}
+

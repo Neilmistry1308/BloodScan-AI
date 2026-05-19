@@ -1,0 +1,182 @@
+{
+  "WBC_Count": {
+    "Low": {
+      "title": "Low White Blood Cell Count (Leukopenia)",
+      "explanation": "Your immune system may be weakened. Low WBC can result from viral infections, nutritional deficiencies, bone marrow issues, or certain medications.",
+      "eat_more": ["Citrus fruits (vitamin C)", "Garlic and ginger", "Yogurt and kefir (probiotics)", "Spinach and broccoli", "Zinc-rich foods: pumpkin seeds, chickpeas", "Green tea", "Papaya and elderberry"],
+      "avoid": ["Alcohol", "Raw/undercooked meat and seafood", "Processed junk food", "Excess sugar", "Unpasteurized dairy"]
+    },
+    "High": {
+      "title": "High White Blood Cell Count (Leukocytosis)",
+      "explanation": "Elevated WBC often indicates infection, inflammation, stress, or immune system activation. May also be caused by smoking or intense exercise.",
+      "eat_more": ["Anti-inflammatory foods: turmeric, ginger, berries", "Omega-3 rich fish: salmon, mackerel", "Leafy greens: spinach, kale", "Water and hydrating fluids", "Green tea and chamomile"],
+      "avoid": ["Processed and fried foods", "Red meat in excess", "Smoking and tobacco", "Alcohol", "High-sugar beverages"]
+    },
+    "Borderline_Low": {
+      "title": "WBC Approaching Low (Borderline Leukopenia)",
+      "explanation": "Your WBC is near the lower boundary. Monitor your immune health and consider nutritional support.",
+      "eat_more": ["Vitamin C foods: oranges, kiwi, bell peppers", "Zinc-rich foods", "Probiotic foods", "Garlic, onion"],
+      "avoid": ["Alcohol", "Highly processed foods", "Excess sugar"]
+    },
+    "Borderline_High": {
+      "title": "WBC Mildly Elevated",
+      "explanation": "Slightly elevated WBC may suggest a minor infection or stress response. Stay hydrated and monitor.",
+      "eat_more": ["Anti-inflammatory foods", "Turmeric milk (golden milk)", "Ginger tea", "Fresh vegetables"],
+      "avoid": ["Fried foods", "Alcohol", "Smoking"]
+    }
+  },
+  "Hemoglobin": {
+    "Low": {
+      "title": "Low Hemoglobin (Anemia)",
+      "explanation": "Low hemoglobin means your blood carries less oxygen. You may feel fatigue, dizziness, or shortness of breath. Common causes: iron deficiency, vitamin B12/folate deficiency, blood loss.",
+      "eat_more": ["Iron-rich foods: red meat, lentils, spinach, fortified cereals", "Vitamin C (helps iron absorption): oranges, tomatoes", "Folate: dark leafy greens, beans, peas", "Vitamin B12: eggs, dairy, fish, meat", "Beets and pomegranate juice"],
+      "avoid": ["Coffee and tea with meals (block iron absorption)", "Calcium-rich foods with iron-rich meals", "Alcohol", "High-fiber foods with iron supplements"]
+    },
+    "High": {
+      "title": "High Hemoglobin (Polycythemia)",
+      "explanation": "High hemoglobin may indicate dehydration, lung disease, living at high altitude, or polycythemia. Blood can become thicker, increasing clot risk.",
+      "eat_more": ["Water and fluids (stay well hydrated)", "Iron-blocking foods: green tea, dairy", "Antioxidant-rich berries", "Garlic (natural blood thinner)"],
+      "avoid": ["Iron supplements", "Red meat in excess", "Smoking", "Dehydrating beverages: coffee, alcohol"]
+    },
+    "Borderline_Low": {
+      "title": "Hemoglobin Approaching Low",
+      "explanation": "Your hemoglobin is near the lower limit. This is an early warning for possible anemia. Focus on iron and B-vitamin intake.",
+      "eat_more": ["Spinach with lemon", "Lentils and beans", "Lean red meat", "Vitamin B12 sources: eggs, fish"],
+      "avoid": ["Coffee and tea during meals", "Alcohol"]
+    },
+    "Borderline_High": {
+      "title": "Hemoglobin Mildly Elevated",
+      "explanation": "Slightly high hemoglobin may be from dehydration. Increase fluid intake.",
+      "eat_more": ["Water, coconut water", "Fresh fruits and vegetables"],
+      "avoid": ["Alcohol", "Smoking", "Iron supplements unless prescribed"]
+    }
+  },
+  "Platelet_Count": {
+    "Low": {
+      "title": "Low Platelet Count (Thrombocytopenia)",
+      "explanation": "Low platelets increase bleeding risk. You may bruise easily or bleed longer than normal. Causes: viral infections, immune disorders, medications, nutritional deficiencies.",
+      "eat_more": ["Papaya and papaya leaf juice", "Pomegranate", "Vitamin K foods: kale, spinach, broccoli", "Vitamin C: citrus, bell peppers", "Folate: lentils, beans", "Sesame oil", "Lean meat"],
+      "avoid": ["Alcohol (significantly lowers platelets)", "Processed foods", "Quinine (tonic water)", "Aspirin/NSAIDs (unless prescribed)", "Ginkgo, fish oil supplements (blood thinners)"]
+    },
+    "High": {
+      "title": "High Platelet Count (Thrombocytosis)",
+      "explanation": "High platelets can increase clot risk. May be caused by iron deficiency, inflammation, infection, or bone marrow conditions.",
+      "eat_more": ["Omega-3 fatty acids: salmon, flaxseed, walnuts", "Garlic and turmeric (natural platelet aggregation inhibitors)", "Ginger tea", "Dark chocolate (in moderation)", "Vitamin E foods: almonds, sunflower seeds"],
+      "avoid": ["Iron supplements (if not iron-deficient)", "Smoking", "Prolonged sitting/immobility"]
+    },
+    "Borderline_Low": {
+      "title": "Platelets Approaching Low",
+      "explanation": "Your platelet count is near the lower boundary. Boost with papaya, vitamin K, and folate-rich foods.",
+      "eat_more": ["Papaya", "Pomegranate", "Vitamin K foods", "Folate-rich foods"],
+      "avoid": ["Alcohol", "Aspirin"]
+    },
+    "Borderline_High": {
+      "title": "Platelets Mildly Elevated",
+      "explanation": "Slightly high platelets are usually reactive (from inflammation or iron deficiency). Ensure good hydration.",
+      "eat_more": ["Omega-3 foods", "Garlic", "Hydrating fluids"],
+      "avoid": ["Smoking", "Processed foods high in saturated fat"]
+    }
+  },
+  "RBC_Count": {
+    "Low": {
+      "title": "Low Red Blood Cell Count",
+      "explanation": "Low RBC reduces oxygen delivery to tissues, causing fatigue and weakness. Often linked to anemia, blood loss, or nutritional deficiency.",
+      "eat_more": ["Iron-rich foods: liver, lean meat, spinach, beans", "Vitamin B12: eggs, fish, meat", "Folate: leafy greens, lentils", "Copper foods: nuts, seeds, whole grains", "Beets, pomegranate"],
+      "avoid": ["Alcohol", "Coffee/tea with meals", "Gluten (if celiac suspected)", "Antacids with iron meals"]
+    },
+    "High": {
+      "title": "High Red Blood Cell Count",
+      "explanation": "High RBC may indicate dehydration, lung disease, or polycythemia. Can thicken blood.",
+      "eat_more": ["Plenty of water", "Antioxidant-rich vegetables", "Garlic and ginger"],
+      "avoid": ["Iron-fortified foods", "Red meat excess", "Smoking", "Alcohol"]
+    },
+    "Borderline_Low": {"title": "RBC Approaching Low", "explanation": "Near lower limit. Focus on iron and B12 intake.", "eat_more": ["Lean meat", "Lentils", "Leafy greens"], "avoid": ["Alcohol", "Coffee with meals"]},
+    "Borderline_High": {"title": "RBC Mildly Elevated", "explanation": "Slight elevation. Ensure hydration.", "eat_more": ["Water", "Fresh fruits"], "avoid": ["Smoking", "Dehydrating drinks"]}
+  },
+  "Neutrophil_Percent": {
+    "Low": {
+      "title": "Low Neutrophils (Neutropenia)",
+      "explanation": "Low neutrophils severely compromise infection-fighting ability. High risk of bacterial infections. Causes: viral infection, medication, autoimmune disease.",
+      "eat_more": ["Vitamin B12: meat, dairy, eggs", "Folate: leafy greens, legumes", "Copper: shellfish, nuts, seeds", "Zinc: pumpkin seeds, chickpeas", "Fermented foods: yogurt, kefir"],
+      "avoid": ["Raw/undercooked foods", "Unpasteurized products", "Alcohol", "Foods with mold risk"]
+    },
+    "High": {
+      "title": "High Neutrophils (Neutrophilia)",
+      "explanation": "High neutrophils often indicate bacterial infection, stress, intense exercise, or inflammation.",
+      "eat_more": ["Anti-inflammatory herbs: turmeric, ginger", "Omega-3 fish", "Berries (antioxidants)", "Chamomile and green tea", "Vegetables: broccoli, bell peppers"],
+      "avoid": ["Sugar and refined carbs", "Fried and processed foods", "Alcohol", "Smoking"]
+    },
+    "Borderline_Low": {"title": "Neutrophils Borderline Low", "explanation": "Near lower limit. Boost immunity with B12, zinc, and folate.", "eat_more": ["Eggs", "Fortified cereals", "Beans", "Nuts"], "avoid": ["Alcohol", "Raw foods from unknown sources"]},
+    "Borderline_High": {"title": "Neutrophils Mildly Elevated", "explanation": "May reflect mild stress or minor infection. Anti-inflammatory diet helps.", "eat_more": ["Turmeric", "Berries", "Green tea"], "avoid": ["Sugar", "Processed foods"]}
+  },
+  "Lymphocyte_Count": {
+    "Low": {
+      "title": "Low Lymphocytes (Lymphocytopenia)",
+      "explanation": "Low lymphocytes weaken adaptive immunity. Causes: HIV, severe malnutrition, corticosteroid use, autoimmune disease.",
+      "eat_more": ["Zinc: oysters, pumpkin seeds, beef", "Vitamin A: sweet potato, carrots, leafy greens", "Vitamin D: fatty fish, egg yolks, fortified milk", "Selenium: Brazil nuts, sunflower seeds", "Elderberry and echinacea"],
+      "avoid": ["Alcohol", "Highly processed foods", "Excess sugar", "Smoking"]
+    },
+    "High": {
+      "title": "High Lymphocytes (Lymphocytosis)",
+      "explanation": "High lymphocytes often indicate viral infection (e.g. flu, mono) or sometimes a chronic inflammatory condition.",
+      "eat_more": ["Antioxidant-rich foods: berries, dark greens", "Turmeric and ginger tea", "Hydrating fluids", "Vitamin C foods"],
+      "avoid": ["Alcohol", "Processed and sugary foods", "Smoking"]
+    },
+    "Borderline_Low": {"title": "Lymphocytes Approaching Low", "explanation": "Ensure adequate zinc, vitamin D, and quality sleep.", "eat_more": ["Zinc foods", "Vitamin D sources", "Fermented foods"], "avoid": ["Alcohol", "Excess stress (cortisol suppresses lymphocytes)"]},
+    "Borderline_High": {"title": "Lymphocytes Mildly Elevated", "explanation": "May indicate recent infection recovery. Monitor and rest.", "eat_more": ["Hydrating fluids", "Antioxidants"], "avoid": ["Alcohol", "Processed food"]}
+  },
+  "Mean_Cell_Volume": {
+    "Low": {
+      "title": "Low MCV (Microcytic Anemia)",
+      "explanation": "Low MCV means your red cells are smaller than normal, commonly caused by iron deficiency or thalassemia.",
+      "eat_more": ["Iron-rich foods: liver, spinach, fortified cereals", "Vitamin C to enhance iron absorption", "Meat and poultry"],
+      "avoid": ["Coffee and tea during meals", "Calcium supplements with iron-rich meals", "Phytate-rich unfermented grains in excess"]
+    },
+    "High": {
+      "title": "High MCV (Macrocytic Anemia)",
+      "explanation": "Larger than normal red cells, commonly due to B12 or folate deficiency, alcohol use, or thyroid issues.",
+      "eat_more": ["Vitamin B12: meat, fish, eggs, dairy", "Folate: leafy greens, beans, lentils", "Whole grains"],
+      "avoid": ["Alcohol (major cause of high MCV)", "Smoking"]
+    },
+    "Borderline_Low": {"title": "MCV Near Low", "explanation": "Early iron deficiency pattern. Increase iron intake.", "eat_more": ["Lean meat", "Spinach with lemon", "Lentils"], "avoid": ["Coffee with meals", "Alcohol"]},
+    "Borderline_High": {"title": "MCV Near High", "explanation": "May suggest early B12/folate deficiency or alcohol effect.", "eat_more": ["B12 foods", "Folate-rich greens"], "avoid": ["Alcohol"]}
+  },
+  "RBC_Distribution_Width": {
+    "High": {
+      "title": "High RBC Distribution Width",
+      "explanation": "High RDW means your red cells vary greatly in size, suggesting mixed or developing anemia, iron/B12/folate deficiency, or chronic disease.",
+      "eat_more": ["Iron: red meat, legumes, fortified cereals", "Vitamin B12: fish, eggs, dairy", "Folate: dark leafy greens, beans", "Antioxidants: berries, citrus"],
+      "avoid": ["Alcohol", "Ultra-processed foods", "Nutritional deficiency-causing diets"]
+    },
+    "Low": {"title": "Low RDW (Uniform Red Cells)", "explanation": "Low RDW is generally not a clinical concern — uniform cell size is normal.", "eat_more": ["Balanced diet"], "avoid": []},
+    "Borderline_High": {"title": "RDW Mildly Elevated", "explanation": "Minor variation in red cell size. Ensure adequate iron, B12, and folate.", "eat_more": ["Iron and B12 foods", "Folate-rich greens"], "avoid": ["Alcohol"]},
+    "Borderline_Low": {"title": "RDW Near Lower Limit", "explanation": "No clinical concern. Maintain a balanced diet.", "eat_more": ["Balanced varied diet"], "avoid": []}
+  },
+  "Eosinophil_Percent": {
+    "High": {
+      "title": "High Eosinophils (Eosinophilia)",
+      "explanation": "Elevated eosinophils commonly indicate allergic conditions (asthma, hay fever), parasitic infections, or skin disorders.",
+      "eat_more": ["Anti-inflammatory omega-3 foods: flaxseed, salmon, walnuts", "Quercetin-rich foods: onions, apples, capers", "Turmeric and ginger", "Probiotic foods"],
+      "avoid": ["Known allergens (food allergies)", "Alcohol", "Processed foods", "Artificial additives and preservatives"]
+    },
+    "Borderline_High": {"title": "Eosinophils Mildly Elevated", "explanation": "Possible minor allergy or sensitivity. Try elimination diet approach.", "eat_more": ["Anti-inflammatory foods", "Quercetin sources"], "avoid": ["Common allergens: gluten, dairy, shellfish (test individually)"]},
+    "Low": {"title": "Low Eosinophils", "explanation": "Very low eosinophils can occur with acute infection or steroid use. Usually not clinically significant alone.", "eat_more": ["Balanced diet"], "avoid": []},
+    "Borderline_Low": {"title": "Eosinophils Near Low", "explanation": "No major concern. Maintain healthy diet.", "eat_more": ["Fresh whole foods"], "avoid": []}
+  },
+  "Hematocrit": {
+    "Low": {
+      "title": "Low Hematocrit",
+      "explanation": "Low hematocrit means less of your blood is made up of red cells, indicating anemia or blood loss.",
+      "eat_more": ["Iron-rich foods", "B12 and folate sources", "Beets, pomegranate", "Vitamin C to enhance iron absorption"],
+      "avoid": ["Alcohol", "Coffee/tea with iron-rich meals"]
+    },
+    "High": {
+      "title": "High Hematocrit",
+      "explanation": "High hematocrit can mean dehydration, lung conditions, or polycythemia. Blood becomes thicker, raising clot risk.",
+      "eat_more": ["Water and hydrating fluids", "Garlic (natural blood thinner)", "Omega-3 foods"],
+      "avoid": ["Dehydrating drinks", "Smoking", "Iron supplements"]
+    },
+    "Borderline_Low": {"title": "Hematocrit Near Low", "explanation": "Early sign of developing anemia. Boost iron and B-vitamin intake.", "eat_more": ["Lean meat", "Spinach", "Lentils"], "avoid": ["Alcohol", "Coffee with meals"]},
+    "Borderline_High": {"title": "Hematocrit Near High", "explanation": "Mild elevation. Ensure adequate hydration.", "eat_more": ["Water", "Cucumber", "Watermelon"], "avoid": ["Alcohol", "Smoking"]}
+  }
+}

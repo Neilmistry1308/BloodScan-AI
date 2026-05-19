@@ -1,0 +1,23 @@
+{
+  "Neutrophil_Percent": 0.12792590260505676,
+  "RBC_Distribution_Width": 0.11142145842313766,
+  "Lymphocyte_Percent": 0.1001032292842865,
+  "Mean_Cell_Hemoglobin": 0.07896973192691803,
+  "WBC_Count": 0.06918947398662567,
+  "RBC_Count": 0.05872565507888794,
+  "Hemoglobin": 0.05823108181357384,
+  "Monocyte_Count": 0.04661472514271736,
+  "Hematocrit": 0.03895293548703194,
+  "Mean_Cell_Volume": 0.03701329231262207,
+  "Mean_Platelet_Volume": 0.03660976514220238,
+  "Platelet_Count": 0.03566589206457138,
+  "Neutrophil_Count": 0.03542011231184006,
+  "Eosinophil_Count": 0.03453623503446579,
+  "Eosinophil_Percent": 0.030316434800624847,
+  "Monocyte_Percent": 0.028076643124222755,
+  "Lymphocyte_Count": 0.024173114448785782,
+  "Basophil_Percent": 0.01986962929368019,
+  "Mean_Cell_Hgb_Conc": 0.01245933398604393,
+  "Basophil_Count": 0.008389530703425407,
+  "Nucleated_RBC": 0.007335887756198645
+}

@@ -1,0 +1,707 @@
+{
+  "wbc": {
+    "loinc": "6690-2",
+    "full_name": "Leukocytes [#/volume] in Blood",
+    "schema_field": "WBC_Count"
+  },
+  "white blood cell": {
+    "loinc": "6690-2",
+    "full_name": "Leukocytes [#/volume] in Blood",
+    "schema_field": "WBC_Count"
+  },
+  "white blood cell count": {
+    "loinc": "6690-2",
+    "full_name": "Leukocytes [#/volume] in Blood",
+    "schema_field": "WBC_Count"
+  },
+  "leukocyte count": {
+    "loinc": "6690-2",
+    "full_name": "Leukocytes [#/volume] in Blood",
+    "schema_field": "WBC_Count"
+  },
+  "total wbc": {
+    "loinc": "6690-2",
+    "full_name": "Leukocytes [#/volume] in Blood",
+    "schema_field": "WBC_Count"
+  },
+  "tlc": {
+    "loinc": "6690-2",
+    "full_name": "Leukocytes [#/volume] in Blood",
+    "schema_field": "WBC_Count"
+  },
+  "total leucocyte count": {
+    "loinc": "6690-2",
+    "full_name": "Leukocytes [#/volume] in Blood",
+    "schema_field": "WBC_Count"
+  },
+  "lymphocyte percent": {
+    "loinc": "736-9",
+    "full_name": "Lymphocytes/100 leukocytes in Blood",
+    "schema_field": "Lymphocyte_Percent"
+  },
+  "lymphocytes %": {
+    "loinc": "736-9",
+    "full_name": "Lymphocytes/100 leukocytes in Blood",
+    "schema_field": "Lymphocyte_Percent"
+  },
+  "lymphocyte percentage": {
+    "loinc": "736-9",
+    "full_name": "Lymphocytes/100 leukocytes in Blood",
+    "schema_field": "Lymphocyte_Percent"
+  },
+  "lymph %": {
+    "loinc": "736-9",
+    "full_name": "Lymphocytes/100 leukocytes in Blood",
+    "schema_field": "Lymphocyte_Percent"
+  },
+  "monocyte percent": {
+    "loinc": "5905-5",
+    "full_name": "Monocytes/100 leukocytes in Blood",
+    "schema_field": "Monocyte_Percent"
+  },
+  "monocytes %": {
+    "loinc": "5905-5",
+    "full_name": "Monocytes/100 leukocytes in Blood",
+    "schema_field": "Monocyte_Percent"
+  },
+  "mono %": {
+    "loinc": "5905-5",
+    "full_name": "Monocytes/100 leukocytes in Blood",
+    "schema_field": "Monocyte_Percent"
+  },
+  "neutrophil percent": {
+    "loinc": "770-8",
+    "full_name": "Neutrophils/100 leukocytes in Blood",
+    "schema_field": "Neutrophil_Percent"
+  },
+  "neutrophils %": {
+    "loinc": "770-8",
+    "full_name": "Neutrophils/100 leukocytes in Blood",
+    "schema_field": "Neutrophil_Percent"
+  },
+  "neut %": {
+    "loinc": "770-8",
+    "full_name": "Neutrophils/100 leukocytes in Blood",
+    "schema_field": "Neutrophil_Percent"
+  },
+  "granulocyte %": {
+    "loinc": "770-8",
+    "full_name": "Neutrophils/100 leukocytes in Blood",
+    "schema_field": "Neutrophil_Percent"
+  },
+  "eosinophil percent": {
+    "loinc": "713-8",
+    "full_name": "Eosinophils/100 leukocytes in Blood",
+    "schema_field": "Eosinophil_Percent"
+  },
+  "eosinophils %": {
+    "loinc": "713-8",
+    "full_name": "Eosinophils/100 leukocytes in Blood",
+    "schema_field": "Eosinophil_Percent"
+  },
+  "eos %": {
+    "loinc": "713-8",
+    "full_name": "Eosinophils/100 leukocytes in Blood",
+    "schema_field": "Eosinophil_Percent"
+  },
+  "basophil percent": {
+    "loinc": "706-2",
+    "full_name": "Basophils/100 leukocytes in Blood",
+    "schema_field": "Basophil_Percent"
+  },
+  "basophils %": {
+    "loinc": "706-2",
+    "full_name": "Basophils/100 leukocytes in Blood",
+    "schema_field": "Basophil_Percent"
+  },
+  "baso %": {
+    "loinc": "706-2",
+    "full_name": "Basophils/100 leukocytes in Blood",
+    "schema_field": "Basophil_Percent"
+  },
+  "lymphocyte count": {
+    "loinc": "731-0",
+    "full_name": "Lymphocytes [#/volume] in Blood",
+    "schema_field": "Lymphocyte_Count"
+  },
+  "absolute lymphocyte": {
+    "loinc": "731-0",
+    "full_name": "Lymphocytes [#/volume] in Blood",
+    "schema_field": "Lymphocyte_Count"
+  },
+  "lymph abs": {
+    "loinc": "731-0",
+    "full_name": "Lymphocytes [#/volume] in Blood",
+    "schema_field": "Lymphocyte_Count"
+  },
+  "lymphocyte absolute": {
+    "loinc": "731-0",
+    "full_name": "Lymphocytes [#/volume] in Blood",
+    "schema_field": "Lymphocyte_Count"
+  },
+  "monocyte count": {
+    "loinc": "742-7",
+    "full_name": "Monocytes [#/volume] in Blood",
+    "schema_field": "Monocyte_Count"
+  },
+  "absolute monocyte": {
+    "loinc": "742-7",
+    "full_name": "Monocytes [#/volume] in Blood",
+    "schema_field": "Monocyte_Count"
+  },
+  "mono abs": {
+    "loinc": "742-7",
+    "full_name": "Monocytes [#/volume] in Blood",
+    "schema_field": "Monocyte_Count"
+  },
+  "neutrophil count": {
+    "loinc": "751-8",
+    "full_name": "Neutrophils [#/volume] in Blood",
+    "schema_field": "Neutrophil_Count"
+  },
+  "absolute neutrophil": {
+    "loinc": "751-8",
+    "full_name": "Neutrophils [#/volume] in Blood",
+    "schema_field": "Neutrophil_Count"
+  },
+  "anc": {
+    "loinc": "751-8",
+    "full_name": "Neutrophils [#/volume] in Blood",
+    "schema_field": "Neutrophil_Count"
+  },
+  "neut abs": {
+    "loinc": "751-8",
+    "full_name": "Neutrophils [#/volume] in Blood",
+    "schema_field": "Neutrophil_Count"
+  },
+  "eosinophil count": {
+    "loinc": "711-2",
+    "full_name": "Eosinophils [#/volume] in Blood",
+    "schema_field": "Eosinophil_Count"
+  },
+  "absolute eosinophil": {
+    "loinc": "711-2",
+    "full_name": "Eosinophils [#/volume] in Blood",
+    "schema_field": "Eosinophil_Count"
+  },
+  "eos abs": {
+    "loinc": "711-2",
+    "full_name": "Eosinophils [#/volume] in Blood",
+    "schema_field": "Eosinophil_Count"
+  },
+  "basophil count": {
+    "loinc": "704-7",
+    "full_name": "Basophils [#/volume] in Blood",
+    "schema_field": "Basophil_Count"
+  },
+  "absolute basophil": {
+    "loinc": "704-7",
+    "full_name": "Basophils [#/volume] in Blood",
+    "schema_field": "Basophil_Count"
+  },
+  "baso abs": {
+    "loinc": "704-7",
+    "full_name": "Basophils [#/volume] in Blood",
+    "schema_field": "Basophil_Count"
+  },
+  "rbc": {
+    "loinc": "789-8",
+    "full_name": "Erythrocytes [#/volume] in Blood",
+    "schema_field": "RBC_Count"
+  },
+  "rbc count": {
+    "loinc": "789-8",
+    "full_name": "Erythrocytes [#/volume] in Blood",
+    "schema_field": "RBC_Count"
+  },
+  "red blood cell": {
+    "loinc": "789-8",
+    "full_name": "Erythrocytes [#/volume] in Blood",
+    "schema_field": "RBC_Count"
+  },
+  "red blood cell count": {
+    "loinc": "789-8",
+    "full_name": "Erythrocytes [#/volume] in Blood",
+    "schema_field": "RBC_Count"
+  },
+  "erythrocyte count": {
+    "loinc": "789-8",
+    "full_name": "Erythrocytes [#/volume] in Blood",
+    "schema_field": "RBC_Count"
+  },
+  "trc": {
+    "loinc": "789-8",
+    "full_name": "Erythrocytes [#/volume] in Blood",
+    "schema_field": "RBC_Count"
+  },
+  "hemoglobin": {
+    "loinc": "718-7",
+    "full_name": "Hemoglobin [Mass/volume] in Blood",
+    "schema_field": "Hemoglobin"
+  },
+  "hgb": {
+    "loinc": "718-7",
+    "full_name": "Hemoglobin [Mass/volume] in Blood",
+    "schema_field": "Hemoglobin"
+  },
+  "hb": {
+    "loinc": "718-7",
+    "full_name": "Hemoglobin [Mass/volume] in Blood",
+    "schema_field": "Hemoglobin"
+  },
+  "haemoglobin": {
+    "loinc": "718-7",
+    "full_name": "Hemoglobin [Mass/volume] in Blood",
+    "schema_field": "Hemoglobin"
+  },
+  "hematocrit": {
+    "loinc": "20570-8",
+    "full_name": "Hematocrit [Volume Fraction] of Blood",
+    "schema_field": "Hematocrit"
+  },
+  "hct": {
+    "loinc": "20570-8",
+    "full_name": "Hematocrit [Volume Fraction] of Blood",
+    "schema_field": "Hematocrit"
+  },
+  "packed cell volume": {
+    "loinc": "20570-8",
+    "full_name": "Hematocrit [Volume Fraction] of Blood",
+    "schema_field": "Hematocrit"
+  },
+  "pcv": {
+    "loinc": "20570-8",
+    "full_name": "Hematocrit [Volume Fraction] of Blood",
+    "schema_field": "Hematocrit"
+  },
+  "haematocrit": {
+    "loinc": "20570-8",
+    "full_name": "Hematocrit [Volume Fraction] of Blood",
+    "schema_field": "Hematocrit"
+  },
+  "mcv": {
+    "loinc": "787-2",
+    "full_name": "MCV [Entitic volume] by Automated count",
+    "schema_field": "Mean_Cell_Volume"
+  },
+  "mean cell volume": {
+    "loinc": "787-2",
+    "full_name": "MCV [Entitic volume] by Automated count",
+    "schema_field": "Mean_Cell_Volume"
+  },
+  "mean corpuscular volume": {
+    "loinc": "787-2",
+    "full_name": "MCV [Entitic volume] by Automated count",
+    "schema_field": "Mean_Cell_Volume"
+  },
+  "mchc": {
+    "loinc": "786-4",
+    "full_name": "MCHC [Mass/volume] by Automated count",
+    "schema_field": "Mean_Cell_Hgb_Conc"
+  },
+  "mean cell hemoglobin concentration": {
+    "loinc": "786-4",
+    "full_name": "MCHC [Mass/volume] by Automated count",
+    "schema_field": "Mean_Cell_Hgb_Conc"
+  },
+  "mean corpuscular hemoglobin concentration": {
+    "loinc": "786-4",
+    "full_name": "MCHC [Mass/volume] by Automated count",
+    "schema_field": "Mean_Cell_Hgb_Conc"
+  },
+  "mch": {
+    "loinc": "785-6",
+    "full_name": "MCH [Entitic mass] by Automated count",
+    "schema_field": "Mean_Cell_Hemoglobin"
+  },
+  "mean cell hemoglobin": {
+    "loinc": "785-6",
+    "full_name": "MCH [Entitic mass] by Automated count",
+    "schema_field": "Mean_Cell_Hemoglobin"
+  },
+  "mean corpuscular hemoglobin": {
+    "loinc": "785-6",
+    "full_name": "MCH [Entitic mass] by Automated count",
+    "schema_field": "Mean_Cell_Hemoglobin"
+  },
+  "rdw": {
+    "loinc": "788-0",
+    "full_name": "Erythrocyte distribution width [Ratio] by Automated count",
+    "schema_field": "RBC_Distribution_Width"
+  },
+  "rbc distribution width": {
+    "loinc": "788-0",
+    "full_name": "Erythrocyte distribution width [Ratio] by Automated count",
+    "schema_field": "RBC_Distribution_Width"
+  },
+  "red cell distribution width": {
+    "loinc": "788-0",
+    "full_name": "Erythrocyte distribution width [Ratio] by Automated count",
+    "schema_field": "RBC_Distribution_Width"
+  },
+  "platelet count": {
+    "loinc": "26515-7",
+    "full_name": "Platelets [#/volume] in Blood",
+    "schema_field": "Platelet_Count"
+  },
+  "platelets": {
+    "loinc": "26515-7",
+    "full_name": "Platelets [#/volume] in Blood",
+    "schema_field": "Platelet_Count"
+  },
+  "plt": {
+    "loinc": "26515-7",
+    "full_name": "Platelets [#/volume] in Blood",
+    "schema_field": "Platelet_Count"
+  },
+  "thrombocyte count": {
+    "loinc": "26515-7",
+    "full_name": "Platelets [#/volume] in Blood",
+    "schema_field": "Platelet_Count"
+  },
+  "pc": {
+    "loinc": "26515-7",
+    "full_name": "Platelets [#/volume] in Blood",
+    "schema_field": "Platelet_Count"
+  },
+  "mpv": {
+    "loinc": "28542-9",
+    "full_name": "Platelet mean volume [Entitic volume] in Blood",
+    "schema_field": "Mean_Platelet_Volume"
+  },
+  "mean platelet volume": {
+    "loinc": "28542-9",
+    "full_name": "Platelet mean volume [Entitic volume] in Blood",
+    "schema_field": "Mean_Platelet_Volume"
+  },
+  "nrbc": {
+    "loinc": "58413-6",
+    "full_name": "Nucleated erythrocytes/100 leukocytes",
+    "schema_field": "Nucleated_RBC"
+  },
+  "nucleated rbc": {
+    "loinc": "58413-6",
+    "full_name": "Nucleated erythrocytes/100 leukocytes",
+    "schema_field": "Nucleated_RBC"
+  },
+  "nucleated red blood cell": {
+    "loinc": "58413-6",
+    "full_name": "Nucleated erythrocytes/100 leukocytes",
+    "schema_field": "Nucleated_RBC"
+  },
+  "glucose": {
+    "loinc": "2339-0",
+    "full_name": "Glucose [Mass/volume] in Blood",
+    "schema_field": "Glucose"
+  },
+  "blood glucose": {
+    "loinc": "2339-0",
+    "full_name": "Glucose [Mass/volume] in Blood",
+    "schema_field": "Glucose"
+  },
+  "fasting glucose": {
+    "loinc": "1558-6",
+    "full_name": "Glucose [Mass/volume] in Serum or Plasma --fasting",
+    "schema_field": "Glucose"
+  },
+  "fbs": {
+    "loinc": "1558-6",
+    "full_name": "Glucose [Mass/volume] in Serum or Plasma --fasting",
+    "schema_field": "Glucose"
+  },
+  "blood sugar": {
+    "loinc": "2339-0",
+    "full_name": "Glucose [Mass/volume] in Blood",
+    "schema_field": "Glucose"
+  },
+  "creatinine": {
+    "loinc": "2160-0",
+    "full_name": "Creatinine [Mass/volume] in Serum or Plasma",
+    "schema_field": "Creatinine"
+  },
+  "serum creatinine": {
+    "loinc": "2160-0",
+    "full_name": "Creatinine [Mass/volume] in Serum or Plasma",
+    "schema_field": "Creatinine"
+  },
+  "urea": {
+    "loinc": "22664-7",
+    "full_name": "Urea [Mass/volume] in Serum or Plasma",
+    "schema_field": "BUN"
+  },
+  "blood urea nitrogen": {
+    "loinc": "3094-0",
+    "full_name": "Urea nitrogen [Mass/volume] in Serum or Plasma",
+    "schema_field": "BUN"
+  },
+  "bun": {
+    "loinc": "3094-0",
+    "full_name": "Urea nitrogen [Mass/volume] in Serum or Plasma",
+    "schema_field": "BUN"
+  },
+  "egfr": {
+    "loinc": "62238-1",
+    "full_name": "Glomerular filtration rate/1.73 sq M.predicted",
+    "schema_field": null
+  },
+  "gfr": {
+    "loinc": "62238-1",
+    "full_name": "Glomerular filtration rate/1.73 sq M.predicted",
+    "schema_field": null
+  },
+  "sodium": {
+    "loinc": "2951-2",
+    "full_name": "Sodium [Moles/volume] in Serum or Plasma",
+    "schema_field": "Sodium"
+  },
+  "na": {
+    "loinc": "2951-2",
+    "full_name": "Sodium [Moles/volume] in Serum or Plasma",
+    "schema_field": "Sodium"
+  },
+  "potassium": {
+    "loinc": "2823-3",
+    "full_name": "Potassium [Moles/volume] in Serum or Plasma",
+    "schema_field": "Potassium"
+  },
+  "k": {
+    "loinc": "2823-3",
+    "full_name": "Potassium [Moles/volume] in Serum or Plasma",
+    "schema_field": "Potassium"
+  },
+  "chloride": {
+    "loinc": "2075-0",
+    "full_name": "Chloride [Moles/volume] in Serum or Plasma",
+    "schema_field": "Chloride"
+  },
+  "cl": {
+    "loinc": "2075-0",
+    "full_name": "Chloride [Moles/volume] in Serum or Plasma",
+    "schema_field": "Chloride"
+  },
+  "bicarbonate": {
+    "loinc": "1963-8",
+    "full_name": "Bicarbonate [Moles/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "total cholesterol": {
+    "loinc": "2093-3",
+    "full_name": "Cholesterol [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "cholesterol": {
+    "loinc": "2093-3",
+    "full_name": "Cholesterol [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "ldl": {
+    "loinc": "2089-1",
+    "full_name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "ldl cholesterol": {
+    "loinc": "2089-1",
+    "full_name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "hdl": {
+    "loinc": "2085-9",
+    "full_name": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "hdl cholesterol": {
+    "loinc": "2085-9",
+    "full_name": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "triglycerides": {
+    "loinc": "2571-8",
+    "full_name": "Triglyceride [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "tg": {
+    "loinc": "2571-8",
+    "full_name": "Triglyceride [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "vldl": {
+    "loinc": "13457-7",
+    "full_name": "Cholesterol in VLDL [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "tsh": {
+    "loinc": "3016-3",
+    "full_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+    "schema_field": "TSH"
+  },
+  "thyroid stimulating hormone": {
+    "loinc": "3016-3",
+    "full_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+    "schema_field": "TSH"
+  },
+  "t3": {
+    "loinc": "3053-6",
+    "full_name": "Triiodothyronine (T3) [Mass/volume] in Serum or Plasma",
+    "schema_field": "Free_T3"
+  },
+  "free t3": {
+    "loinc": "3053-6",
+    "full_name": "Free Triiodothyronine (T3)",
+    "schema_field": "Free_T3"
+  },
+  "ft3": {
+    "loinc": "3053-6",
+    "full_name": "Free Triiodothyronine (T3)",
+    "schema_field": "Free_T3"
+  },
+  "t4": {
+    "loinc": "3026-2",
+    "full_name": "Thyroxine (T4) [Mass/volume] in Serum or Plasma",
+    "schema_field": "Free_T4"
+  },
+  "free t4": {
+    "loinc": "3026-2",
+    "full_name": "Free Thyroxine (T4)",
+    "schema_field": "Free_T4"
+  },
+  "ft4": {
+    "loinc": "3026-2",
+    "full_name": "Free Thyroxine (T4)",
+    "schema_field": "Free_T4"
+  },
+  "alt": {
+    "loinc": "1742-6",
+    "full_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+    "schema_field": "ALT"
+  },
+  "alanine aminotransferase": {
+    "loinc": "1742-6",
+    "full_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+    "schema_field": "ALT"
+  },
+  "sgpt": {
+    "loinc": "1742-6",
+    "full_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+    "schema_field": "ALT"
+  },
+  "ast": {
+    "loinc": "1920-8",
+    "full_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+    "schema_field": "AST"
+  },
+  "sgot": {
+    "loinc": "1920-8",
+    "full_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+    "schema_field": "AST"
+  },
+  "aspartate aminotransferase": {
+    "loinc": "1920-8",
+    "full_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+    "schema_field": "AST"
+  },
+  "alkaline phosphatase": {
+    "loinc": "6768-6",
+    "full_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+    "schema_field": "ALP"
+  },
+  "alp": {
+    "loinc": "6768-6",
+    "full_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+    "schema_field": "ALP"
+  },
+  "uric acid": {
+    "loinc": "3084-1",
+    "full_name": "Urate [Mass/volume] in Serum or Plasma",
+    "schema_field": "Uric_Acid"
+  },
+  "serum uric acid": {
+    "loinc": "3084-1",
+    "full_name": "Urate [Mass/volume] in Serum or Plasma",
+    "schema_field": "Uric_Acid"
+  },
+  "calcium": {
+    "loinc": "17861-6",
+    "full_name": "Calcium [Mass/volume] in Serum or Plasma",
+    "schema_field": "Calcium"
+  },
+  "serum calcium": {
+    "loinc": "17861-6",
+    "full_name": "Calcium [Mass/volume] in Serum or Plasma",
+    "schema_field": "Calcium"
+  },
+  "total calcium": {
+    "loinc": "17861-6",
+    "full_name": "Calcium [Mass/volume] in Serum or Plasma",
+    "schema_field": "Calcium"
+  },
+  "vitamin d": {
+    "loinc": "62292-8",
+    "full_name": "25-hydroxyvitamin D3+25-hydroxyvitamin D2 [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "vitamin b12": {
+    "loinc": "2132-9",
+    "full_name": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "b12": {
+    "loinc": "2132-9",
+    "full_name": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "ferritin": {
+    "loinc": "2276-4",
+    "full_name": "Ferritin [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "serum iron": {
+    "loinc": "2498-4",
+    "full_name": "Iron [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "hba1c": {
+    "loinc": "4548-4",
+    "full_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+    "schema_field": "HbA1c"
+  },
+  "glycated hemoglobin": {
+    "loinc": "4548-4",
+    "full_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+    "schema_field": "HbA1c"
+  },
+  "crp": {
+    "loinc": "1988-5",
+    "full_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "c reactive protein": {
+    "loinc": "1988-5",
+    "full_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+    "schema_field": null
+  },
+  "esr": {
+    "loinc": "30341-2",
+    "full_name": "Erythrocyte sedimentation rate",
+    "schema_field": null
+  },
+  "total triiodothyronine": {
+    "loinc": "3053-6",
+    "full_name": "Triiodothyronine (T3) [Mass/volume] in Serum or Plasma",
+    "schema_field": "Free_T3"
+  },
+  "total t3": {
+    "loinc": "3053-6",
+    "full_name": "Triiodothyronine (T3) [Mass/volume] in Serum or Plasma",
+    "schema_field": "Free_T3"
+  },
+  "total thyroxine": {
+    "loinc": "3026-2",
+    "full_name": "Thyroxine (T4) [Mass/volume] in Serum or Plasma",
+    "schema_field": "Free_T4"
+  },
+  "total t4": {
+    "loinc": "3026-2",
+    "full_name": "Thyroxine (T4) [Mass/volume] in Serum or Plasma",
+    "schema_field": "Free_T4"
+  }
+}
