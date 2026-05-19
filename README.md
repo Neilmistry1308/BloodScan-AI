@@ -27,6 +27,8 @@ An AI-powered blood report analysis application that predicts health status from
 | **Presidio Analyzer/Anonymizer** | latest | Detecting and redacting Personally Identifiable Information (PII) from reports |
 | **spaCy** | latest | NLP engine powering Presidio's Named Entity Recognition (NER) for PII detection |
 
+| **python-dotenv** | latest | Loading environment variables securely from a `.env` file |
+
 ### Frontend
 
 | Technology | Version | Purpose |
@@ -66,14 +68,22 @@ An AI-powered blood report analysis application that predicts health status from
 
 ## 🚀 Quick Start
 
-```bash
-python run.py
-```
+1. **Set up API Keys**:
+   Create a `.env` file in the `backend/` directory and add your Google Gemini API key:
+   ```env
+   GEMINI_KEY=your_gemini_api_key_here
+   ```
 
-This single command will:
-1. Create a Python virtual environment (if needed)
-2. Install backend dependencies
-3. Install frontend dependencies
-4. Start the FastAPI backend on `http://localhost:8000`
-5. Start the Vite dev server on `http://localhost:5173`
-6. Open the app in your browser
+2. **Run the Application**:
+   ```bash
+   python run.py
+   ```
+
+   This single command will:
+   - Create a Python virtual environment (if needed)
+   - Install backend dependencies
+   - Install frontend dependencies
+   - Start the FastAPI backend on `http://localhost:8000`
+   - Start the Vite dev server on `http://localhost:5173`
+   - Open the app in your browser
+
