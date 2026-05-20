@@ -144,12 +144,13 @@ def redact_pdf(pdf_bytes: bytes, header: dict) -> bytes:
     pii_values = []
     for field in pii_fields:
         val = header.get(field)
-        if val and len(str(val).strip()) > 2:
+        if val and isinstance(val, str) and len(val.strip()) > 2:
             # For multi-word strings, also add partial matches
-            pii_values.append(str(val).strip())
-            parts = str(val).strip().split()
+            clean_val = val.strip()
+            pii_values.append(clean_val)
+            parts = clean_val.split()
             if len(parts) > 1:
-                pii_values.extend(parts)
+                pii_values.extend([p for p in parts if len(p) > 2])
 
     total_redactions = 0
 

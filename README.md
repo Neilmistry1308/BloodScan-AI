@@ -1,89 +1,98 @@
-# 🩸 BloodScan AI — CBC Health Predictor
+# 🩸 BloodScan AI: Clinical Lab Report Analyzer
 
-An AI-powered blood report analysis application that predicts health status from Complete Blood Count (CBC) data using machine learning, rule-based clinical logic, and generative AI.
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688?logo=fastapi)
+![XGBoost](https://img.shields.io/badge/XGBoost-Latest-orange?logo=xgboost)
+![Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Flash-red?logo=googlegemini)
+
+**BloodScan AI** is an advanced, full-stack health analysis platform that transforms complex blood test reports into clear, actionable, and personalized clinical insights. Using a hybrid engine of **XGBoost Machine Learning** and **Google Gemini AI**, it bridges the gap between raw data and patient understanding.
+
+---
+
+## ✨ Key Features
+
+### 🔍 1. Smart PDF Extraction
+*   **Gemini Vision Integration**: Upload any lab report (digital or scanned photo). The AI extracts every parameter, unit, and reference range with high precision.
+*   **Multi-Report Support**: Process CBC, Metabolic, and Thyroid panels simultaneously to get a holistic view of your health.
+
+### 🛡️ 2. Privacy-First (PHI Masking)
+*   **Automatic Redaction**: Before analysis, the system uses **Microsoft Presidio** and Regex patterns to detect and mask PII/PHI (Names, Phone numbers, IDs) from both the text and the PDF itself.
+
+### 🧠 3. Hybrid Health Prediction
+*   **XGBoost Model**: A clinical-grade model trained on the massive **NHANES CBC dataset** predicts overall health status.
+*   **Weighted Rule Engine**: Over 35+ biomarkers are scored using gender-aware and age-adjusted clinical ranges.
+*   **Symptom Correlation**: Combine your lab results with current symptoms for a tailored AI analysis.
+
+### 🥗 4. Personalized Action Plan
+*   **Dietary Guidance**: Specific "Eat More" and "Limit" lists tailored to your unique biomarker deficiencies.
+*   **Lifestyle Actions**: Scientific lifestyle modifications (sleep, exercise, hydration) based on your blood profile.
+
+### 📄 5. Exportable Clinical Summary
+*   **Print-Optimized PDF**: Generate a professional, high-contrast health summary that includes interpretations of abnormal markers and nutritional advice to share with your physician.
 
 ---
 
 ## 🛠️ Tech Stack
 
-### Backend
-
-| Technology | Version | Purpose |
-|---|---|---|
-| **Python** | 3.x | Core backend language |
-| **FastAPI** | latest | REST API framework for serving predictions and AI endpoints |
-| **Uvicorn** | latest (with `standard` extras) | ASGI server to run the FastAPI application |
-| **Pydantic** | (bundled with FastAPI) | Request/response validation and data schemas |
-| **XGBoost** | latest | Gradient-boosted tree classifier for health prediction |
-| **scikit-learn** | latest | Data preprocessing, train/test splitting, scaling, and evaluation metrics |
-| **Pandas** | latest | Data wrangling and manipulation of NHANES datasets |
-| **NumPy** | latest | Numerical computations and array operations |
-| **Joblib** | latest | Serializing/deserializing the trained ML model and scaler |
-| **pyreadstat** | latest | Reading SAS `.xpt` transport files (NHANES raw data) |
-| **Google Generative AI** | latest | Gemini 2.5 Flash integration for symptom analysis and AI summaries |
-| **python-multipart** | latest | Handling multipart form data in FastAPI |
-| **PyMuPDF** | latest | PDF parsing, text extraction, and generating redacted/anonymized reports |
-| **RapidFuzz** | latest | Fuzzy string matching for robust biomarker extraction from unstructured text |
-| **Presidio Analyzer/Anonymizer** | latest | Detecting and redacting Personally Identifiable Information (PII) from reports |
-| **spaCy** | latest | NLP engine powering Presidio's Named Entity Recognition (NER) for PII detection |
-
-| **python-dotenv** | latest | Loading environment variables securely from a `.env` file |
-
-### Frontend
-
-| Technology | Version | Purpose |
-|---|---|---|
-| **React** | ^18.2.0 | Component-based UI framework |
-| **Vite** | ^5.0.0 | Lightning-fast dev server and build tool |
-| **@vitejs/plugin-react** | ^4.2.0 | Vite plugin enabling React Fast Refresh and JSX support |
-| **Axios** | ^1.6.0 | HTTP client for API communication with the backend |
-| **Recharts** | ^2.10.0 | Charting library for biomarker visualizations |
-| **Vanilla CSS** | — | Custom styling with CSS variables, glassmorphism, and dark mode support |
-
-### Data & ML Pipeline
-
-| Technology | Purpose |
-|---|---|
-| **NHANES CBC Dataset** (`CBC_L.xpt`) | Real-world clinical training data from the National Health and Nutrition Examination Survey |
-| **XGBoost Classifier** | Trained model for binary health classification (Healthy / Unhealthy) |
-| **StandardScaler** (scikit-learn) | Feature normalization for consistent model inputs |
-| **Rule-Based Clinical Engine** | Weighted marker deviation scoring with critical overrides and context penalties |
-| **Hybrid Prediction** | Blends XGBoost model output with rule-based scores for clinically robust results |
-
-### DevOps & Tooling
-
-| Technology | Purpose |
-|---|---|
-| **npm** | Frontend dependency management and script runner |
-| **pip** + **venv** | Backend dependency management and virtual environment isolation |
-| **`run.py`** (Python) | One-click launcher that boots both backend and frontend servers in parallel |
-
-### APIs & External Services
-
-| Service | Model | Purpose |
-|---|---|---|
-| **Google Gemini AI** | `gemini-2.5-flash` | Generates natural-language symptom analysis and personalized health summaries |
+*   **Frontend**: React (Vite), Vanilla CSS (Glassmorphism), html2pdf.js
+*   **Backend**: Python, FastAPI, Uvicorn
+*   **Machine Learning**: XGBoost, Scikit-learn, Pandas, Joblib
+*   **AI/LLM**: Google Gemini 2.5 Flash (Vision & Text)
+*   **Security**: Microsoft Presidio (Anonymization), PyMuPDF (Redaction)
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Getting Started
 
-1. **Set up API Keys**:
-   Create a `.env` file in the `backend/` directory and add your Google Gemini API key:
-   ```env
-   GEMINI_KEY=your_gemini_api_key_here
-   ```
+### Prerequisites
+*   Python 3.10 or higher
+*   Node.js & npm
+*   A Google Gemini API Key ([Get one here](https://aistudio.google.com/))
 
-2. **Run the Application**:
-   ```bash
-   python run.py
-   ```
+### Installation & Launch
+The project includes a **One-Click Launcher** to make setup effortless.
 
-   This single command will:
-   - Create a Python virtual environment (if needed)
-   - Install backend dependencies
-   - Install frontend dependencies
-   - Start the FastAPI backend on `http://localhost:8000`
-   - Start the Vite dev server on `http://localhost:5173`
-   - Open the app in your browser
+1.  **Clone the repository**:
+    ```bash
+    git clone https://github.com/your-username/blood-health-predictor.git
+    cd blood-health-predictor
+    ```
 
+2.  **Configure API Key**:
+    Create a `.env` file in the `backend/` folder:
+    ```env
+    GEMINI_KEY=your_api_key_here
+    ```
+
+3.  **Run the App**:
+    ```bash
+    python run.py
+    ```
+    *This script will automatically create a virtual environment, install all dependencies (Python & NPM), and start both the backend and frontend servers.*
+
+---
+
+## 📂 Project Structure
+
+```text
+├── backend/
+│   ├── src/                 # Clinical logic, ML models, and PDF pipeline
+│   ├── data/                # Reference ranges and diet JSONs
+│   ├── models/              # Trained XGBoost pkl files
+│   └── main.py              # FastAPI Entry point
+├── frontend/
+│   ├── src/components/      # UI Components (Summary, Forms, Charts)
+│   └── App.jsx              # Main React Application
+└── run.py                   # Global orchestrator/launcher
+```
+
+---
+
+## 🩺 Medical Disclaimer
+
+**BloodScan AI is for informational and educational purposes only.** 
+The predictions and insights generated by this application are powered by artificial intelligence and machine learning models. This is **not a clinical diagnosis** and should not replace the advice of a qualified healthcare professional. Always consult your doctor before making any medical decisions or lifestyle changes based on this analysis.
+
+---
+*Developed with ❤️ for a healthier future.*

@@ -98,21 +98,36 @@ def _call_gemini_vision(image_bytes_list: list, gemini_model) -> dict:
 
             raw_text = response.text.strip()
 
-            # Strip markdown code fences if present
-            raw_text = re.sub(r"^```(?:json)?\s*", "", raw_text)
-            raw_text = re.sub(r"\s*```$", "", raw_text)
+            # Robust JSON extraction: Find the first '{' and last '}'
+            match = re.search(r'(\{.*\})', raw_text, re.DOTALL)
+            if match:
+                raw_text = match.group(1)
+            else:
+                # Fallback: if no { } found, maybe it's just raw JSON text with fences already stripped
+                pass
 
-            return json.loads(raw_text)
+            try:
+                return json.loads(raw_text)
+            except json.JSONDecodeError:
+                # Final attempt: try to fix common Gemini JSON artifacts like trailing commas
+                fixed_text = re.sub(r',\s*([\]}])', r'\1', raw_text)
+                return json.loads(fixed_text)
 
         except (ResourceExhausted, Exception) as e:
-            is_429 = isinstance(e, ResourceExhausted) or "429" in str(e)
-            if is_429 and attempt < max_retries - 1:
-                delay = base_delay + random.uniform(1, 5)
-                print(f"[pdf_extractor] 429 Quota/Rate Limit Hit. Retrying in {delay:.1f}s... (Attempt {attempt+1}/{max_retries})")
-                time.sleep(delay)
-                base_delay *= 1.5
-            else:
-                raise e
+            is_429 = isinstance(e, ResourceExhausted) or "429" in str(e) or "quota" in str(e).lower()
+            if is_429:
+                if "quota" in str(e).lower() and attempt < max_retries - 1:
+                    delay = base_delay + random.uniform(2, 5)
+                    print(f"[pdf_extractor] Gemini Quota Hit. Retrying in {delay:.1f}s... (Attempt {attempt+1}/{max_retries})")
+                    time.sleep(delay)
+                    base_delay *= 2
+                    continue
+                raise RuntimeError(
+                    "Gemini API quota exceeded or rate limited. "
+                    "If you are on the Free Tier, you may have hit the daily limit (20-50 requests). "
+                    "Please wait a while or check your API key status at https://aistudio.google.com/"
+                )
+            raise e
 
 
 

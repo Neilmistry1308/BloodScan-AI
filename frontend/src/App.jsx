@@ -306,6 +306,7 @@ export default function App() {
               markerImpacts={result.marker_impacts}
               contextFlags={result.context_flags}
               reportType={result.report_type_used || 'CBC'}
+              dietSuggestions={result.diet_suggestions || []}
             />
           </div>
         )}

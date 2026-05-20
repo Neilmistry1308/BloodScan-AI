@@ -181,7 +181,7 @@ def _hybrid_predict(blood_data, context_data, rule_result, report_ranges=None):
     Returns (is_healthy, confidence, override_reason)
     """
     # XGBoost prediction (CBC features only)
-    from src.schema_mapper import convert_for_ml
+    from schema_mapper import convert_for_ml
     ml_blood_data = convert_for_ml(blood_data, report_ranges)
     X = preprocess_single_input(ml_blood_data, SCALER_P)
     prob = model.predict_proba(X)[0]
@@ -526,4 +526,10 @@ async def upload_report(file: UploadFile = File(...)):
     except RuntimeError as e:
         raise HTTPException(status_code=502, detail=str(e))
     except Exception as e:
+        import traceback
+        with open(os.path.join(BASE, 'output.txt'), 'a') as f:
+            f.write(f"\n--- {filename} ---\n")
+            f.write(f"ERROR: {str(e)}\n")
+            f.write(traceback.format_exc())
+            f.write("-" * 40 + "\n")
         raise HTTPException(status_code=500, detail=f"Processing error: {str(e)}")

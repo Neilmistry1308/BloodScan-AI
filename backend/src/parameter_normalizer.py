@@ -275,60 +275,64 @@ def normalize(raw_parameters: list) -> list:
     normalized = []
 
     for raw in raw_parameters:
-        test_name = (raw.get("test_name") or "").strip()
-        value = raw.get("value")
-        unit = raw.get("unit")
-        ref_str = raw.get("reference_range")
+        try:
+            test_name = (raw.get("test_name") or "").strip()
+            value = raw.get("value")
+            unit = raw.get("unit")
+            ref_str = raw.get("reference_range")
 
-        if not test_name:
+            if not test_name:
+                continue
+
+            # LOINC mapping
+            loinc_entry = _loinc_lookup(test_name)
+            loinc_code = loinc_entry["loinc"] if loinc_entry else None
+            loinc_name = loinc_entry["full_name"] if loinc_entry else None
+            schema_field = loinc_entry["schema_field"] if loinc_entry else None
+
+            # Parse reference range
+            bounds = _parse_reference_range(ref_str)
+
+            # Clean value string (remove commas) before classification
+            if isinstance(value, str):
+                value = value.replace(',', '')
+
+            # Status classification
+            if value is not None:
+                status = _classify_status(value, bounds)
+            else:
+                status = "Missing"
+
+            # Normalized distance
+            norm_dist = None
+            if value is not None and not bounds["qualitative"]:
+                norm_dist = _norm_distance(value, bounds)
+
+            # Try to coerce value to float for non-qualitative params
+            numeric_value = value
+            if not bounds["qualitative"]:
+                try:
+                    numeric_value = float(value)
+                except (TypeError, ValueError):
+                    numeric_value = value
+
+            normalized.append({
+                "test_name":      test_name,
+                "loinc_code":     loinc_code,
+                "loinc_name":     loinc_name,
+                "schema_field":   schema_field,
+                "value":          numeric_value,
+                "unit":           unit,
+                "lower_bound":    bounds["lower_bound"],
+                "upper_bound":    bounds["upper_bound"],
+                "reference_range_raw": ref_str,
+                "status":         status,
+                "norm_distance":  norm_dist,
+                "qualitative":    bounds["qualitative"],
+                "expected_value": bounds["expected_value"],
+            })
+        except Exception as e:
+            print(f"[parameter_normalizer] Error processing parameter '{raw.get('test_name')}': {e}")
             continue
-
-        # LOINC mapping
-        loinc_entry = _loinc_lookup(test_name)
-        loinc_code = loinc_entry["loinc"] if loinc_entry else None
-        loinc_name = loinc_entry["full_name"] if loinc_entry else None
-        schema_field = loinc_entry["schema_field"] if loinc_entry else None
-
-        # Parse reference range
-        bounds = _parse_reference_range(ref_str)
-
-        # Clean value string (remove commas) before classification
-        if isinstance(value, str):
-            value = value.replace(',', '')
-
-        # Status classification
-        if value is not None:
-            status = _classify_status(value, bounds)
-        else:
-            status = "Missing"
-
-        # Normalized distance
-        norm_dist = None
-        if value is not None and not bounds["qualitative"]:
-            norm_dist = _norm_distance(value, bounds)
-
-        # Try to coerce value to float for non-qualitative params
-        numeric_value = value
-        if not bounds["qualitative"]:
-            try:
-                numeric_value = float(value)
-            except (TypeError, ValueError):
-                numeric_value = value
-
-        normalized.append({
-            "test_name":      test_name,
-            "loinc_code":     loinc_code,
-            "loinc_name":     loinc_name,
-            "schema_field":   schema_field,
-            "value":          numeric_value,
-            "unit":           unit,
-            "lower_bound":    bounds["lower_bound"],
-            "upper_bound":    bounds["upper_bound"],
-            "reference_range_raw": ref_str,
-            "status":         status,
-            "norm_distance":  norm_dist,
-            "qualitative":    bounds["qualitative"],
-            "expected_value": bounds["expected_value"],
-        })
 
     return normalized
