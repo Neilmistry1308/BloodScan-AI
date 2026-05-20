@@ -34,6 +34,15 @@ def load_and_clean_xpt(xpt_path: str, output_csv_path: str) -> pd.DataFrame:
     df = df.rename(columns=COLUMN_RENAME_MAP)
     keep = [v for v in COLUMN_RENAME_MAP.values() if v in df.columns]
     df = df[keep]
+    
+    # Cleaning: Drop rows that are missing more than 50% of the CBC features
+    cbc_features = [v for k, v in COLUMN_RENAME_MAP.items() if k != 'SEQN']
+    threshold = len(cbc_features) * 0.5
+    original_len = len(df)
+    df = df.dropna(thresh=int(threshold), subset=cbc_features)
+    
+    print(f"[data_loader] Dropped {original_len - len(df)} rows with excessive missing data.")
+    
     os.makedirs(os.path.dirname(output_csv_path), exist_ok=True)
     df.to_csv(output_csv_path, index=False)
     print(f"[data_loader] Saved {len(df)} rows -> {output_csv_path}")

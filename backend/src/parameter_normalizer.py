@@ -25,7 +25,7 @@ _LOINC_PATH = os.path.join(_BASE, "data", "loinc_map.json")
 
 _LOINC_MAP: dict = {}
 try:
-    with open(_LOINC_PATH, encoding="utf-8") as f:
+    with open(_LOINC_PATH, encoding="utf-8-sig") as f:
         _LOINC_MAP = json.load(f)
 except Exception:
     pass  # Graceful fallback: LOINC mapping unavailable

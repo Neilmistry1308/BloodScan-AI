@@ -19,8 +19,14 @@ Extract ALL test parameters visible across all provided pages. Return a single v
 
 1. "parameters": an array of objects, each with:
    - "test_name": string (exact name as printed, e.g. "Hemoglobin", "WBC", "Glucose")
-   - "value": a plain number (integer or float) ONLY — NEVER include units, spaces, or text in this field.
-              If the value is qualitative, use a string (e.g. "Negative", "Reactive").
+   - "value": a plain number (integer or float) ONLY.
+              * IMPORTANT: Capture the EXACT number as printed.
+              * NEVER add, remove, or move decimal points.
+              * If the report says "81", write 81 (do NOT write 8.1).
+              * If the report says "8.1", write 8.1 (do NOT write 81).
+              * NEVER include units, spaces, or text in this field.
+              * If the value is qualitative, use a string (e.g. "Negative", "Reactive").
+
    - "unit": the unit string EXACTLY as printed on the report (e.g. "g/dL", "10^3/uL", "%", "mg/dL").
              If units are printed in the column header but NOT per-row, apply that header unit to every row in that column.
              If NO unit is present anywhere for a row, use null. NEVER invent or guess a unit.
@@ -101,17 +107,23 @@ def _call_gemini_vision(image_bytes_list: list, gemini_model) -> dict:
             # Robust JSON extraction: Find the first '{' and last '}'
             match = re.search(r'(\{.*\})', raw_text, re.DOTALL)
             if match:
-                raw_text = match.group(1)
+                json_text = match.group(1)
             else:
-                # Fallback: if no { } found, maybe it's just raw JSON text with fences already stripped
-                pass
+                json_text = raw_text
 
             try:
-                return json.loads(raw_text)
+                return json.loads(json_text)
             except json.JSONDecodeError:
-                # Final attempt: try to fix common Gemini JSON artifacts like trailing commas
-                fixed_text = re.sub(r',\s*([\]}])', r'\1', raw_text)
-                return json.loads(fixed_text)
+                # Attempt to fix common artifacts: trailing commas, unquoted keys (rare but possible)
+                fixed_text = re.sub(r',\s*([\]}])', r'\1', json_text)
+                try:
+                    return json.loads(fixed_text)
+                except json.JSONDecodeError as e:
+                    # Log the failed raw text for debugging
+                    log_file = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'output.txt')
+                    with open(log_file, 'a') as f:
+                        f.write(f"\n[pdf_extractor] JSON parse failed. Raw text:\n{raw_text}\n")
+                    raise e
 
         except (ResourceExhausted, Exception) as e:
             is_429 = isinstance(e, ResourceExhausted) or "429" in str(e) or "quota" in str(e).lower()

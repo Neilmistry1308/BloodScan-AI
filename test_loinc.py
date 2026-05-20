@@ -38,7 +38,8 @@ for name in test_names:
     schema = result['schema_field'] if result else None
     match_status = 'OK' if schema else 'UNMAPPED'
     aliases = _extract_aliases(name)
-    print(f"  {match_status:>8}  {name:<35} -> schema={schema:<20} aliases={aliases[:3]}")
+    schema_str = str(schema) if schema else "None"
+    print(f"  {match_status:>8}  {name:<35} -> schema={schema_str:<20} aliases={aliases[:3]}")
 
 mapped_count = sum(1 for n in test_names if (_loinc_lookup(n) or {}).get('schema_field'))
 print(f"\nMapped: {mapped_count}/{len(test_names)}")

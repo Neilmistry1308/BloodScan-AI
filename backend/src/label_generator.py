@@ -341,6 +341,25 @@ def _classify(val, lo, hi) -> str:
     """Classify value into Normal / Borderline_Low / Low / Borderline_High / High / Critical_Low / Critical_High."""
     if val is None:
         return 'Missing'
+
+    # Handle one-sided ranges (common in lab reports like "< 5.0" or "> 60")
+    if lo is None and hi is not None:
+        if val > hi:
+            if val > hi * 1.5: return 'Critical_High'
+            return 'High'
+        if val >= hi * (1 - BORDERLINE_PCT): return 'Borderline_High'
+        return 'Normal'
+    
+    if hi is None and lo is not None:
+        if val < lo:
+            if val < lo * 0.5: return 'Critical_Low'
+            return 'Low'
+        if val <= lo * (1 + BORDERLINE_PCT): return 'Borderline_Low'
+        return 'Normal'
+
+    if lo is None and hi is None:
+        return 'Normal'
+
     band = hi - lo
     if band == 0:
         return 'Normal' if val == lo else ('High' if val > lo else 'Low')
@@ -375,6 +394,20 @@ def _compute_z_deviation(val, lo, hi) -> float:
     """
     if val is None:
         return 0.0
+
+    # Handle one-sided ranges
+    if lo is None and hi is not None:
+        if val <= hi: return 0.0
+        # Use 10% of hi as a pseudo-half-span for scaling
+        return (val - hi) / (hi * 0.1)
+    
+    if hi is None and lo is not None:
+        if val >= lo: return 0.0
+        return (val - lo) / (lo * 0.1)
+    
+    if lo is None and hi is None:
+        return 0.0
+
     midpoint = (lo + hi) / 2.0
     half_span = (hi - lo) / 2.0
     if half_span == 0:
@@ -449,24 +482,32 @@ def get_per_marker_status(blood_data: dict, gender: str = 'Male',
             rr_hi = rr.get('hi')
             raw_range_str = rr.get('raw_range')
 
-            if rr_lo is not None and rr_hi is not None:
+            # PRIORITY: Use report ranges if EITHER lo or hi is provided
+            if rr_lo is not None or rr_hi is not None:
                 # 1. Use EXACT printed range from the report
                 classification = _classify(display_value, rr_lo, rr_hi)
                 # Pass raw_range exactly as extracted from PDF for frontend display, fallback to numeric representation
-                display_range  = raw_range_str if raw_range_str else f'{rr_lo} - {rr_hi}'
+                if raw_range_str:
+                    display_range = raw_range_str
+                elif rr_lo is not None and rr_hi is not None:
+                    display_range = f'{rr_lo} - {rr_hi}'
+                elif rr_lo is not None:
+                    display_range = f'> {rr_lo}'
+                else:
+                    display_range = f'< {rr_hi}'
+
                 z_deviation = round(_compute_z_deviation(display_value, rr_lo, rr_hi), 4) if display_value is not None else None
                 severity    = round(_compute_severity(z_deviation), 4) if z_deviation is not None else None
                 deviation_pct = None
                 if display_value is not None:
-                    band = rr_hi - rr_lo
+                    band = (rr_hi - rr_lo) if (rr_lo is not None and rr_hi is not None) else (rr_hi or rr_lo or 1.0) * 0.2
                     if band > 0:
                         if classification in ('Low', 'Borderline_Low', 'Critical_Low'):
-                            deviation_pct = round((rr_lo - display_value) / band * 100, 1)
+                            deviation_pct = round((rr_lo - display_value) / band * 100, 1) if rr_lo is not None else 0
                         elif classification in ('High', 'Borderline_High', 'Critical_High'):
-                            deviation_pct = round((display_value - rr_hi) / band * 100, 1)
+                            deviation_pct = round((display_value - rr_hi) / band * 100, 1) if rr_hi is not None else 0
                         else:
-                            centre = (rr_lo + rr_hi) / 2
-                            deviation_pct = round(abs(display_value - centre) / (band / 2) * 100, 1)
+                            deviation_pct = 0
             else:
                 # 2. No printed range -> Look up hardcoded range for THIS SPECIFIC UNIT
                 norm_unit = display_unit.lower().replace(" ", "")
@@ -474,9 +515,10 @@ def get_per_marker_status(blood_data: dict, gender: str = 'Male',
                 unit_dict = UNIT_SPECIFIC_RANGES.get(col, {})
                 
                 # Normalize keys for case-insensitive lookup
-                normalized_unit_dict = {k.lower().replace(" ", ""): v for k, v in unit_dict.items()}
+                normalized_unit_dict = {k.lower().replace(" ", "").replace("µ", "u"): v for k, v in unit_dict.items()}
+                norm_unit = display_unit.lower().replace(" ", "").replace("µ", "u")
                 
-                lo, hi = normalized_unit_dict.get(norm_unit, NORMAL_RANGES.get(col))
+                lo, hi = normalized_unit_dict.get(norm_unit, NORMAL_RANGES.get(col, (0, 9999)))
                 
                 classification = _classify(display_value, lo, hi)
                 display_range  = f'{lo} - {hi}'
@@ -528,7 +570,8 @@ def get_per_marker_status(blood_data: dict, gender: str = 'Male',
 
 
 def compute_rule_score(blood_data: dict, context_data: dict,
-                       report_type: str = 'Mixed') -> dict:
+                       report_type: str = 'Mixed',
+                       report_ranges: dict = None) -> dict:
     """
     Compute weighted deviation scores from entered (non-None) fields.
     Uses continuous z-deviation scoring with report-type-specific weights
@@ -552,7 +595,25 @@ def compute_rule_score(blood_data: dict, context_data: dict,
     for marker, val in blood_data.items():
         if val is None or marker not in NORMAL_RANGES:
             continue
-        lo, hi = _get_range(marker, gender, age)
+
+        # ── Range Lookup (Aware of PDF-extracted units/ranges) ──
+        rr = (report_ranges or {}).get(marker)
+        lo, hi = None, None
+
+        if rr:
+            if rr.get('lo') is not None or rr.get('hi') is not None:
+                lo, hi = rr.get('lo'), rr.get('hi')
+            elif rr.get('unit'):
+                # Try unit-specific hardcoded ranges
+                norm_unit = rr['unit'].lower().replace(" ", "")
+                unit_dict = UNIT_SPECIFIC_RANGES.get(marker, {})
+                normalized_unit_dict = {k.lower().replace(" ", ""): v for k, v in unit_dict.items()}
+                if norm_unit in normalized_unit_dict:
+                    lo, hi = normalized_unit_dict[norm_unit]
+
+        if lo is None and hi is None:
+            lo, hi = _get_range(marker, gender, age)
+
         weight = weights.get(marker, 1.0)
         z_dev = _compute_z_deviation(val, lo, hi)
         severity = _compute_severity(z_dev)

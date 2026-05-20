@@ -48,6 +48,7 @@ app.add_middleware(
 )
 
 model = None
+scaler = None  # Add scaler global
 feature_importances: dict = {}
 diet_data: dict = {}
 lifestyle_actions: dict = {}
@@ -56,10 +57,13 @@ gemini_model = None
 
 @app.on_event("startup")
 def load_artifacts():
-    global model, feature_importances, diet_data, lifestyle_actions, gemini_model
+    global model, scaler, feature_importances, diet_data, lifestyle_actions, gemini_model
     if os.path.exists(MODEL_P):
         model = joblib.load(MODEL_P)
         print("[startup] XGBoost model loaded.")
+    if os.path.exists(SCALER_P):
+        scaler = joblib.load(SCALER_P)
+        print("[startup] Scaler loaded.")
     if os.path.exists(IMP_P):
         with open(IMP_P, encoding='utf-8-sig') as f:
             feature_importances = json.load(f)
@@ -73,7 +77,8 @@ def load_artifacts():
     try:
         genai.configure(api_key=GEMINI_KEY)
         gemini_model = genai.GenerativeModel(GEMINI_MODEL)
-        print(f"[startup] Gemini ({GEMINI_MODEL}) ready.")
+        key_masked = f"{GEMINI_KEY[:8]}...{GEMINI_KEY[-4:]}" if GEMINI_KEY else "MISSING"
+        print(f"[startup] Gemini ({GEMINI_MODEL}) ready. Key: {key_masked}")
     except Exception as e:
         print(f"[startup] Gemini init warning: {e}")
 
@@ -144,6 +149,7 @@ class SymptomRequest(BaseModel):
     patient_context: PatientContext
     prediction:      Optional[str] = None
     confidence:      Optional[float] = None
+    report_ranges:   Optional[dict] = None  # Add this field
 
 
 # ── Helpers ────────────────────────────────────────────────────────────────
@@ -183,7 +189,7 @@ def _hybrid_predict(blood_data, context_data, rule_result, report_ranges=None):
     # XGBoost prediction (CBC features only)
     from schema_mapper import convert_for_ml
     ml_blood_data = convert_for_ml(blood_data, report_ranges)
-    X = preprocess_single_input(ml_blood_data, SCALER_P)
+    X = preprocess_single_input(ml_blood_data, scaler)
     prob = model.predict_proba(X)[0]
     xgb_pred = int(model.predict(X)[0])
     xgb_conf = float(max(prob)) * 100
@@ -339,7 +345,7 @@ def predict(request: PredictRequest):
     report_ranges = request.report_ranges or None
 
     # Rule-based score from entered fields + context + report type
-    rule_result = compute_rule_score(blood_data, context_data, report_type)
+    rule_result = compute_rule_score(blood_data, context_data, report_type, report_ranges)
 
     # Hybrid prediction
     is_healthy, confidence, override_reason = _hybrid_predict(
@@ -392,7 +398,14 @@ def symptom_check(request: SymptomRequest):
     context_data = request.patient_context.dict()
     gender       = context_data.get('gender', 'Male')
     age          = context_data.get('age', 30)
-    marker_status = get_per_marker_status(blood_data, gender, age)
+    
+    # Use provided report_ranges if available
+    report_ranges = request.report_ranges or None
+    report_type = _detect_report_type_from_data(blood_data)
+    
+    marker_status = get_per_marker_status(
+        blood_data, gender, age, report_type, report_ranges
+    )
 
     abnormal = [
         f"- {k.replace('_',' ')}: {v['value']} {v['unit']} (Status: {v['status']}, Range: {v['range']})"
@@ -519,17 +532,22 @@ async def upload_report(file: UploadFile = File(...)):
             "report_ranges":     report_display_meta,
         }
 
-    except HTTPException:
-        raise
-    except ValueError as e:
-        raise HTTPException(status_code=422, detail=str(e))
-    except RuntimeError as e:
-        raise HTTPException(status_code=502, detail=str(e))
     except Exception as e:
         import traceback
+        err_msg = str(e)
+        if isinstance(e, HTTPException):
+            err_msg = e.detail
+
         with open(os.path.join(BASE, 'output.txt'), 'a') as f:
             f.write(f"\n--- {filename} ---\n")
-            f.write(f"ERROR: {str(e)}\n")
+            f.write(f"ERROR: {err_msg}\n")
             f.write(traceback.format_exc())
             f.write("-" * 40 + "\n")
+        
+        if isinstance(e, HTTPException):
+            raise e
+        if isinstance(e, ValueError):
+            raise HTTPException(status_code=422, detail=str(e))
+        if isinstance(e, RuntimeError):
+            raise HTTPException(status_code=502, detail=str(e))
         raise HTTPException(status_code=500, detail=f"Processing error: {str(e)}")

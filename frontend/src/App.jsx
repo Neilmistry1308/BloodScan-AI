@@ -124,6 +124,7 @@ export default function App() {
             patient_context: payload.patient_context,
             prediction: data.prediction,
             confidence: data.confidence,
+            report_ranges: reportRanges || undefined,
           }).then(res => setSymptomAnalysis(res.data.analysis)).catch(err => console.error("Symptom check failed", err))
         )
       }

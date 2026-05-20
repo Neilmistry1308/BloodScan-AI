@@ -46,7 +46,7 @@ def preprocess_training_data(df: pd.DataFrame, scaler_path: str):
     return train_test_split(X_df, y, test_size=0.2, random_state=42, stratify=y)
 
 
-def preprocess_single_input(blood_data: dict, scaler_path: str) -> pd.DataFrame:
+def preprocess_single_input(blood_data: dict, scaler_or_path) -> pd.DataFrame:
     """Prepare a single patient row for prediction."""
     row = {col: blood_data.get(col, FEATURE_MEDIANS.get(col, 0.0))
            for col in BLOOD_FEATURES}
@@ -56,6 +56,15 @@ def preprocess_single_input(blood_data: dict, scaler_path: str) -> pd.DataFrame:
            for k, v in row.items()}
 
     df = pd.DataFrame([row])[BLOOD_FEATURES]
-    scaler = joblib.load(scaler_path)
+    
+    if isinstance(scaler_or_path, str):
+        scaler = joblib.load(scaler_or_path)
+    else:
+        scaler = scaler_or_path
+        
+    if scaler is None:
+        # Fallback if no scaler provided and path invalid
+        return df
+
     X_scaled = scaler.transform(df)
     return pd.DataFrame(X_scaled, columns=BLOOD_FEATURES)

@@ -414,6 +414,31 @@
     "full_name": "Glucose [Mass/volume] in Blood",
     "schema_field": "Glucose"
   },
+  "fasting blood sugar": {
+    "loinc": "1558-6",
+    "full_name": "Glucose [Mass/volume] in Serum or Plasma --fasting",
+    "schema_field": "Glucose"
+  },
+  "random blood sugar": {
+    "loinc": "2345-7",
+    "full_name": "Glucose [Mass/volume] in Blood --random",
+    "schema_field": "Glucose"
+  },
+  "rbs": {
+    "loinc": "2345-7",
+    "full_name": "Glucose [Mass/volume] in Blood --random",
+    "schema_field": "Glucose"
+  },
+  "blood sugar fasting": {
+    "loinc": "1558-6",
+    "full_name": "Glucose [Mass/volume] in Serum or Plasma --fasting",
+    "schema_field": "Glucose"
+  },
+  "blood sugar random": {
+    "loinc": "2345-7",
+    "full_name": "Glucose [Mass/volume] in Blood --random",
+    "schema_field": "Glucose"
+  },
   "creatinine": {
     "loinc": "2160-0",
     "full_name": "Creatinine [Mass/volume] in Serum or Plasma",
@@ -703,5 +728,25 @@
     "loinc": "3026-2",
     "full_name": "Thyroxine (T4) [Mass/volume] in Serum or Plasma",
     "schema_field": "Free_T4"
+  },
+  "thyroid stimulating hormone ultrasensitive": {
+    "loinc": "3016-3",
+    "full_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+    "schema_field": "TSH"
+  },
+  "tsh ultrasensitive": {
+    "loinc": "3016-3",
+    "full_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+    "schema_field": "TSH"
+  },
+  "s. tsh": {
+    "loinc": "3016-3",
+    "full_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+    "schema_field": "TSH"
+  },
+  "serum tsh": {
+    "loinc": "3016-3",
+    "full_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+    "schema_field": "TSH"
   }
 }

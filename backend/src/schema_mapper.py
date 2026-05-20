@@ -476,9 +476,6 @@ def map_to_schema(normalized_params: list) -> tuple:
                         "hi":            upper_bound,
                         "raw_range":     param.get("reference_range_raw"),
                     }
-
-                # NO automatic unit conversion or sanity bounds dropping here anymore!
-                # Values are kept raw exactly as printed.
                 
                 # We still populate blood_markers with the first valid numeric value found
                 if blood_markers[schema_field] is None:
@@ -520,6 +517,7 @@ def convert_for_ml(blood_markers: dict, report_ranges: dict) -> dict:
             elif col == "Hemoglobin" and converted_val > 50:
                 converted_val = round(converted_val / 10.0, 2)
                 
-        ml_markers[col] = converted_val
+        # Final sanity check for ML features
+        ml_markers[col] = _sanity_check(col, converted_val)
         
     return ml_markers
