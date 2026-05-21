@@ -21,12 +21,15 @@
 
 ### 🧠 3. Hybrid Health Prediction
 *   **XGBoost Model**: A clinical-grade model trained on the massive **NHANES CBC dataset** predicts overall health status.
+*   **Context-Aware Analysis**: BMI and body composition are factored into the health prediction score and context-aware penalty engine.
 *   **Weighted Rule Engine**: Over 35+ biomarkers are scored using gender-aware and age-adjusted clinical ranges.
 *   **Symptom Correlation**: Combine your lab results with current symptoms for a tailored AI analysis.
 
 ### 🥗 4. Personalized Action Plan
-*   **Dietary Guidance**: Specific "Eat More" and "Limit" lists tailored to your unique biomarker deficiencies.
-*   **Lifestyle Actions**: Scientific lifestyle modifications (sleep, exercise, hydration) based on your blood profile.
+*   **Intuitive UI**: Optimized data entry with auto-expanding lab marker forms and unit-flexible BMI calculators.
+*   **BMI Integration**: A built-in Body Mass Index calculator supporting multiple units (**cm, ft/in, m** for height; **kg, lbs** for weight).
+*   **Dietary Guidance**: Specific "Eat More" and "Limit" lists tailored to your unique biomarker deficiencies and BMI status.
+*   **Lifestyle Actions**: Scientific lifestyle modifications (sleep, exercise, hydration) based on your blood profile and body composition.
 
 ### 📄 5. Exportable Clinical Summary
 *   **Print-Optimized PDF**: Generate a professional, high-contrast health summary that includes interpretations of abnormal markers and nutritional advice to share with your physician.

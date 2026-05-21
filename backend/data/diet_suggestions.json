@@ -177,6 +177,31 @@
       "avoid": ["Dehydrating drinks", "Smoking", "Iron supplements"]
     },
     "Borderline_Low": {"title": "Hematocrit Near Low", "explanation": "Early sign of developing anemia. Boost iron and B-vitamin intake.", "eat_more": ["Lean meat", "Spinach", "Lentils"], "avoid": ["Alcohol", "Coffee with meals"]},
-    "Borderline_High": {"title": "Hematocrit Near High", "explanation": "Mild elevation. Ensure adequate hydration.", "eat_more": ["Water", "Cucumber", "Watermelon"], "avoid": ["Alcohol", "Smoking"]}
+    "Borderline_High": {
+      "title": "Hematocrit Near High",
+      "explanation": "Mild elevation. Ensure adequate hydration.",
+      "eat_more": ["Water", "Cucumber", "Watermelon"],
+      "avoid": ["Alcohol", "Smoking"]
+    }
+  },
+  "BMI": {
+    "Low": {
+      "title": "Low Body Mass Index (Underweight)",
+      "explanation": "Your BMI is below the healthy range. This may indicate nutritional deficiencies or other health concerns.",
+      "eat_more": ["Nutrient-dense foods: nuts, seeds, avocados", "Healthy fats: olive oil, fatty fish", "Proteins: eggs, lean meats, beans", "Whole grains", "Smoothies with protein and fruits"],
+      "avoid": ["Empty-calorie junk food", "Skipping meals", "Excess caffeine (can suppress appetite)"]
+    },
+    "Overweight": {
+      "title": "Elevated Body Mass Index (Overweight)",
+      "explanation": "Your BMI is slightly above the healthy range. Maintaining a balanced weight can reduce the risk of cardiovascular issues and diabetes.",
+      "eat_more": ["High-fiber vegetables", "Lean proteins", "Whole fruits (instead of juices)", "Water and green tea", "Portion-controlled whole grains"],
+      "avoid": ["Sugary beverages", "Ultra-processed snacks", "Fried foods", "Excess refined carbohydrates", "Late-night heavy meals"]
+    },
+    "Obese": {
+      "title": "High Body Mass Index (Obese)",
+      "explanation": "Your BMI indicates a significant elevation above the healthy range. This increases the risk for hypertension, type 2 diabetes, and metabolic syndrome.",
+      "eat_more": ["Leafy greens and non-starchy vegetables", "Lean proteins (chicken breast, fish, tofu)", "Fiber-rich legumes", "Berries in moderation", "Healthy fats in small amounts"],
+      "avoid": ["Trans fats and saturated fats", "High-fructose corn syrup", "Fast food and processed meats", "Alcohol", "Sweetened desserts"]
+    }
   }
 }

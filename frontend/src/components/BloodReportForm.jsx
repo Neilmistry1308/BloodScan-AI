@@ -46,7 +46,7 @@ const FIELD_GROUPS = {
 }
 
 export default function BloodReportForm({ values, setValues, reportRanges, setReportRanges }) {
-  const [showManual, setShowManual] = useState(false)
+  const [showManual, setShowManual] = useState(true)
 
   const handleChange = (key, val) =>
     setValues(p => ({ ...p, [key]: val === '' ? '' : parseFloat(val) }))

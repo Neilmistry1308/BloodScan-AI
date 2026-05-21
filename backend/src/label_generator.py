@@ -586,6 +586,7 @@ def compute_rule_score(blood_data: dict, context_data: dict,
     smoking = context_data.get('smoking_status', 'Never')
     alcohol = context_data.get('alcohol_use', 'None')
     activity = context_data.get('physical_activity', 'Moderate')
+    bmi = context_data.get('bmi', 24.2)
 
     weights = get_weights_for_report_type(report_type)
     scores = {}
@@ -645,6 +646,10 @@ def compute_rule_score(blood_data: dict, context_data: dict,
         if activity == 'Low' and marker in ('Glucose', 'HbA1c', 'Uric_Acid') and severity > 0:
             multiplier = 1.2
 
+        # High BMI + Glucose/Metabolic/Uric Acid → more concerning
+        if bmi >= 25 and marker in ('Glucose', 'HbA1c', 'Uric_Acid', 'ALT', 'AST') and severity > 0:
+            multiplier = max(multiplier, 1.1 + (bmi - 25) * 0.02)
+
         weighted_severity = severity * weight * multiplier
 
         if z_dev < 0 and severity > 0:
@@ -677,6 +682,12 @@ def compute_rule_score(blood_data: dict, context_data: dict,
     if activity == 'Low':     ctx_penalty += 0.2
     if age > 65:              ctx_penalty += 0.2
     if age < 18:              ctx_penalty += 0.1
+    
+    # BMI Penalties
+    if bmi < 18.5:            ctx_penalty += 0.3  # Underweight
+    elif 25 <= bmi < 30:      ctx_penalty += 0.2  # Overweight
+    elif 30 <= bmi < 35:      ctx_penalty += 0.5  # Obese Class I
+    elif bmi >= 35:           ctx_penalty += 0.8  # Obese Class II+
 
     total_abs = sum(abs(v) for v in scores.values())
     n_entered = max(len(scores), 1)

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 import PatientContextPanel    from './components/PatientContextPanel'
+import BMIPanel               from './components/BMIPanel'
 import BloodReportForm        from './components/BloodReportForm'
 import ResultBanner           from './components/ResultBanner'
 import PdfUploadBlock         from './components/PdfUploadBlock'
@@ -13,6 +14,7 @@ const DEFAULT_CTX = {
   age: 30, gender: 'Male', smoking_status: 'Never',
   alcohol_use: 'None', physical_activity: 'Moderate',
   diabetes: false, hypertension: false,
+  height: 170, weight: 70, bmi: 24.2
 }
 const DEFAULT_BLOOD = {}
 
@@ -104,6 +106,9 @@ export default function App() {
           physical_activity: ctx.physical_activity,
           diabetes:          ctx.diabetes,
           hypertension:      ctx.hypertension,
+          height:            ctx.height,
+          weight:            ctx.weight,
+          bmi:               ctx.bmi,
         },
         // Pass report_ranges from the uploaded PDF so displayed units/ranges match the report
         report_ranges: reportRanges || undefined,
@@ -238,6 +243,7 @@ export default function App() {
               {/* Left Column: Context & Symptoms */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
                 <PatientContextPanel ctx={ctx} setCtx={setCtx} />
+                <BMIPanel ctx={ctx} setCtx={setCtx} />
                 
                 {/* Symptom Input (Moved here) */}
                 <div className="glass-card" style={{ padding: '1.4rem' }}>

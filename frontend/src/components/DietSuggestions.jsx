@@ -61,7 +61,16 @@ export default function DietSuggestions({ suggestions }) {
       if (s?.avoid) s.avoid.forEach(f => { if (f) avoidFoods.add(f) })
       if (s?.tags) s.tags.forEach(t => allTags.add(t))
       if (s?.lifestyle) s.lifestyle.forEach(a => {
-        if (a && !allLifestyle.find(x => x.action === a.action)) allLifestyle.push(a)
+        // Normalize: if string, convert to object. Ensure we have a valid action string.
+        const actionObj = typeof a === 'string' 
+          ? { action: a, category: 'general', impact: 'moderate' } 
+          : a
+        
+        if (actionObj && actionObj.action && actionObj.action.trim()) {
+          if (!allLifestyle.find(x => x.action === actionObj.action)) {
+            allLifestyle.push(actionObj)
+          }
+        }
       })
     })
   } else {

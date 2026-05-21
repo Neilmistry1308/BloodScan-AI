@@ -94,6 +94,20 @@ export default function AISummary({ bloodMarkers, patientContext, prediction, co
             }}>
               {reportLabel}
             </div>
+            
+            {/* BMI Display */}
+            {patientContext.bmi && (
+              <div style={{ marginBottom: '1rem', padding: '0.8rem', background: 'var(--bg-input)', borderRadius: 'var(--radius-sm)' }}>
+                <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '0.2rem' }}>Body Mass Index (BMI)</p>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
+                  <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)' }}>{patientContext.bmi}</span>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--accent2)' }}>
+                    {patientContext.bmi < 18.5 ? 'Underweight' : patientContext.bmi < 25 ? 'Normal' : patientContext.bmi < 30 ? 'Overweight' : 'Obese'}
+                  </span>
+                </div>
+              </div>
+            )}
+
             <div style={{ margin: '0.5rem 0 1.5rem' }}>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>Risk Level</p>
               <div style={{ display: 'inline-block', padding: '0.5rem 1rem', background: riskBg, color: riskColor, borderRadius: 'var(--radius-sm)', fontWeight: 700, fontSize: '1.1rem' }}>
@@ -177,6 +191,14 @@ export default function AISummary({ bloodMarkers, patientContext, prediction, co
                 {prediction} ({confidence}% Confidence)
               </p>
             </div>
+            {patientContext.bmi && (
+              <div style={{ flex: 1, padding: '15px', border: '1px solid #ddd', borderRadius: '8px' }}>
+                <p style={{ fontSize: '12px', color: '#666', marginBottom: '5px' }}>Body Mass Index</p>
+                <p style={{ fontSize: '16px', fontWeight: 'bold', margin: 0 }}>
+                  {patientContext.bmi} ({patientContext.bmi < 18.5 ? 'Underweight' : patientContext.bmi < 25 ? 'Normal' : patientContext.bmi < 30 ? 'Overweight' : 'Obese'})
+                </p>
+              </div>
+            )}
             <div style={{ flex: 1, padding: '15px', border: '1px solid #ddd', borderRadius: '8px' }}>
               <p style={{ fontSize: '12px', color: '#666', marginBottom: '5px' }}>Report Type</p>
               <p style={{ fontSize: '16px', fontWeight: 'bold', margin: 0 }}>{reportType}</p>

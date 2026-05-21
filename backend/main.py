@@ -134,6 +134,9 @@ class PatientContext(BaseModel):
     physical_activity: Optional[str]  = "Moderate"
     diabetes:          Optional[bool] = False
     hypertension:      Optional[bool] = False
+    height:            Optional[float] = 170
+    weight:            Optional[float] = 70
+    bmi:               Optional[float] = 24.2
 
 
 class PredictRequest(BaseModel):
@@ -223,15 +226,15 @@ def _hybrid_predict(blood_data, context_data, rule_result, report_ranges=None):
     return bool(xgb_pred == 1), round(xgb_conf, 1), None
 
 
-def _get_diet_suggestions(marker_statuses: dict) -> list:
-    """Build diet suggestion list from abnormal markers."""
+def _get_diet_suggestions(marker_statuses: dict, context_data: dict = None) -> list:
+    """Build diet suggestion list from abnormal markers and BMI."""
     suggestions = []
+    
+    # 1. Marker-based suggestions
     for marker, info in marker_statuses.items():
         status = info.get('status', 'Normal')
         if status in ('Normal', 'Missing'):
             continue
-        # Try lifestyle_actions first, fall back to diet_data
-        # Normalize status for lookup (Critical_Low -> Low, Critical_High -> High)
         lookup_status = status.replace('Critical_', '')
 
         if marker in lifestyle_actions and lookup_status in lifestyle_actions[marker]:
@@ -262,6 +265,30 @@ def _get_diet_suggestions(marker_statuses: dict) -> list:
                 'urgency':  'monitor',
                 'recheck_days': 30,
             })
+            
+    # 2. BMI-based suggestions
+    if context_data and 'bmi' in context_data:
+        bmi = context_data['bmi']
+        bmi_status = "Normal"
+        if bmi < 18.5: bmi_status = "Low"
+        elif 25 <= bmi < 30: bmi_status = "Overweight"
+        elif bmi >= 30: bmi_status = "Obese"
+        
+        if bmi_status != "Normal" and "BMI" in diet_data and bmi_status in diet_data["BMI"]:
+            entry = diet_data["BMI"][bmi_status]
+            suggestions.append({
+                'marker': "Body Mass Index",
+                'status': bmi_status,
+                'title':  entry.get('title', f"BMI — {bmi_status}"),
+                'explanation': entry.get('explanation', ''),
+                'eat_more': entry.get('eat_more', []),
+                'avoid':    entry.get('avoid', []),
+                'tags':     ["Weight Management"],
+                'lifestyle': ["Regular monitoring", "Consult a nutritionist"],
+                'urgency':  'monitor',
+                'recheck_days': 90,
+            })
+
     return suggestions
 
 
@@ -365,7 +392,7 @@ def predict(request: PredictRequest):
     )
 
     # Diet/lifestyle suggestions from abnormal markers
-    diet_suggestions = _get_diet_suggestions(marker_status)
+    diet_suggestions = _get_diet_suggestions(marker_status, context_data)
 
     # Context impact summary
     ctx_penalty = rule_result['context_penalty']
